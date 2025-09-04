@@ -7,12 +7,14 @@
     "packages/*"
   ],
   "scripts": {
-    "build:all": "npm run build:blocks && npm run build:ui",
+    "build:all": "npm run build:blocks && npm run build:ui && npm run build:runtime-ui",
     "build:blocks": "cd packages/blockly-alephscript-blocks && npm run build:full",
     "build:ui": "cd packages/blockly-gamify-ui && npm run build",
+    "build:runtime-ui": "cd packages/blockly-runtime-gamify-ui && npm run build",
     "dev": "npm run dev:blocks",
     "dev:blocks": "cd packages/blockly-alephscript-blocks && npm run dev",
     "dev:ui": "cd packages/blockly-gamify-ui && npm run dev",
+    "dev:runtime-ui": "cd packages/blockly-runtime-gamify-ui && npm run dev",
     "test:all": "npm run test:blocks && npm run test:ui",
     "test:blocks": "cd packages/blockly-alephscript-blocks && npm test",
     "test:ui": "cd packages/blockly-gamify-ui && npm test",
@@ -22,11 +24,14 @@
     "lint:fix:all": "npm run lint:fix:blocks && npm run lint:fix:ui",
     "lint:fix:blocks": "cd packages/blockly-alephscript-blocks && npm run lint -- --fix",
     "lint:fix:ui": "cd packages/blockly-gamify-ui && npm run lint -- --fix",
-    "install:all": "cd packages/blockly-alephscript-blocks && npm install && cd ../blockly-gamify-ui && npm install",
-    "clean:all": "npm run clean:blocks && npm run clean:ui",
+    "install:all": "cd packages/blockly-alephscript-blocks && npm install && cd ../blockly-gamify-ui && npm install && cd ../blockly-runtime-gamify-ui && npm install",
+    "clean:all": "npm run clean:blocks && npm run clean:ui && npm run clean:runtime-ui",
     "clean:blocks": "cd packages/blockly-alephscript-blocks && rm -rf dist",
     "clean:ui": "cd packages/blockly-gamify-ui && rm -rf dist",
+    "clean:runtime-ui": "cd packages/blockly-runtime-gamify-ui && rm -rf dist",
     "install:blockly-editor": "npm run build:blocks && echo 'Blockly AlephScript Blocks ready for editor integration'",
+    "configure": "node scripts/configure.cjs",
+    "setup:xplus1": "node scripts/configure.cjs && echo 'xplus1-app configuration completed'",
     "pack": "npm pack",
     "prepare": "npm run build:all",
     "postinstall": "node scripts/postinstall.cjs || echo 'Blockly SDK postinstall completed'"
@@ -34,6 +39,8 @@
   "files": [
     "packages/*/dist/**/*",
     "scripts/postinstall.cjs",
+    "scripts/configure.cjs",
+    "templates/**/*",
     "README.md",
     "LICENSE.md"
   ],

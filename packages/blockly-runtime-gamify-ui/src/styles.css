@@ -1,0 +1,219 @@
+/* Global Styles for Blockly Runtime Gamify UI */
+
+/* Material Design Core */
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+/* Global Typography */
+html, body {
+  font-family: 'Roboto', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #fafafa;
+}
+
+/* Application Layout */
+app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Material Design customizations */
+.mat-mdc-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+.mat-mdc-button {
+  text-transform: none !important;
+}
+
+/* Blockly customizations for runtime */
+.blocklyMainBackground {
+  stroke: none !important;
+  fill: #f8f9fa !important;
+}
+
+.blocklyScrollbarBackground {
+  fill: #e9ecef !important;
+}
+
+.blocklyScrollbarHandle {
+  fill: #6c757d !important;
+}
+
+/* Blockly blocks read-only styling */
+.blocklyDraggable {
+  opacity: 0.9 !important;
+  cursor: default !important;
+}
+
+.blocklyBlockCanvas .blocklyDraggable:hover {
+  opacity: 1 !important;
+}
+
+/* Toolbox read-only styling */
+.blocklyToolboxDiv {
+  background-color: rgba(248, 249, 250, 0.95) !important;
+}
+
+.blocklyTreeRow {
+  opacity: 0.7 !important;
+}
+
+/* Runtime-specific color scheme */
+:root {
+  --runtime-primary: #1565c0;
+  --runtime-secondary: #424242;
+  --runtime-success: #2e7d32;
+  --runtime-warning: #f57c00;
+  --runtime-danger: #c62828;
+  --runtime-info: #0277bd;
+  --runtime-light: #f5f5f5;
+  --runtime-dark: #212121;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Monaco Editor integration */
+.monaco-editor-container {
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Log console styling */
+.log-console {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  background-color: #1a1a1a;
+  color: #d4d4d4;
+}
+
+/* Status indicators */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-indicator.success {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #4caf50;
+}
+
+.status-indicator.error {
+  background-color: rgba(244, 67, 54, 0.1);
+  color: #f44336;
+}
+
+.status-indicator.warning {
+  background-color: rgba(255, 152, 0, 0.1);
+  color: #ff9800;
+}
+
+.status-indicator.info {
+  background-color: rgba(33, 150, 243, 0.1);
+  color: #2196f3;
+}
+
+/* Execution animation */
+@keyframes executeGlow {
+  0% { box-shadow: 0 0 5px rgba(76, 175, 80, 0.5); }
+  50% { box-shadow: 0 0 20px rgba(76, 175, 80, 0.8); }
+  100% { box-shadow: 0 0 5px rgba(76, 175, 80, 0.5); }
+}
+
+.executing {
+  animation: executeGlow 2s ease-in-out infinite;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .mat-mdc-card {
+    margin: 8px;
+  }
+  
+  .workspace-layout {
+    flex-direction: column;
+  }
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #e0e0e0;
+  }
+  
+  .mat-mdc-card {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+  }
+}
+
+/* Print styles */
+@media print {
+  .mat-toolbar,
+  .mat-fab,
+  .mat-mini-fab {
+    display: none !important;
+  }
+  
+  .blockly-workspace {
+    page-break-inside: avoid;
+  }
+}
+
+/* Accessibility improvements */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus indicators */
+button:focus,
+.mat-mdc-button:focus {
+  outline: 2px solid var(--runtime-primary);
+  outline-offset: 2px;
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  .mat-mdc-card {
+    border: 2px solid #000;
+  }
+  
+  .mat-mdc-button {
+    border: 1px solid currentColor;
+  }
+}
