@@ -1,15 +1,26 @@
-export interface NodeRedInstance {
+export interface BlocklyProject {
   id: string;
   name: string;
-  host: string;
-  port: number;
-  url: string;
-  status: 'online' | 'offline' | 'checking';
+  description?: string;
+  status: 'active' | 'inactive' | 'checking';
   version?: string;
-  lastSeen: Date;
-  hasUI?: boolean;
-  flows?: number;
-  nodes?: number;
+  lastModified: Date;
+  blocks?: number;
+  connections?: number;
+  filePath?: string;
+  workspace?: any; // Blockly workspace data
+}
+
+export interface BlocklyWorkspaceData {
+  xml: string;
+  json?: string;
+  javascript?: string;
+}
+
+export interface ProjectExportOptions {
+  format: 'xml' | 'json' | 'javascript' | 'typescript';
+  includeComments?: boolean;
+  minify?: boolean;
 }
 
 export interface AlephScriptConfig {
