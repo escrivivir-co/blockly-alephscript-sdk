@@ -1,78 +1,51 @@
-# Master Checklist - blockly-alephscript-sdk
-# Implementation Checklist — blockly-alephscript-sdk
+# MASTER_CHECKLIST.md — Blockly AlephScript SDK
 
-Estado general: En curso
+## Estado del Proyecto
 
-- [x] Fase de búsqueda (F1) — análisis de codebase y mapeo de roles
-  - [x] Mapear repos clave y roles (core/orchestrator, socket server, UIs)
-  - [x] Identificar contratos AlephScript (cliente, canales App/Sys/UI, rooms, Orchestrator)
-  - [x] Verificar patrón de distribución (GamificationUI + postinstall → public_templates)
-  - [x] Revisión del estado actual del paquete (blocks, generators, examples, UI Angular)
+### Próxima Iteración a Trabajar
+**Iteration 002**: [Auditoría de dependencias y integración con ecosystem](docs/iteration_002.md) 🚧
 
----
+## Iteraciones Completadas
+- ✅ **Iteration 001**: [Análisis estructural y plan de implementación](docs/iteration_001.md)
 
-## Iteración 1 — Foundation & Validación del Paquete
-- [ ] Revisar y consolidar estructura monorepo (packages/*):
-  - [x] packages/blockly-alephscript-blocks (bloques + generators)
-  - [x] packages/blockly-gamify-ui (Angular app para cargar proyectos)
-  - [x] scripts/postinstall.cjs (automatización de distribución)
-- [ ] Normalizar tsconfig y scripts de build/test/lint en raíz y paquetes
-- [ ] Integrar CI básico (build + tests)
+## Iteraciones Planificadas
 
-## Iteración 2 — Bloques base AlephScript
-- [ ] Bloque Bot (configuración + conexión)
-- [ ] Bloques de Canal (App/Sys/UI) — entrada/salida de mensajes
-- [ ] Bloque Orchestrator — pegamento de streams (RxJS o equivalente en runtime)
-- [ ] Bloques Room (join/leave/broadcast)
-- [ ] Bloques Message/Format (plantillas por canal)
+### Fase de Descubrimiento y Análisis
+- [ ] **Iteration 001**: Análisis estructural y plan de implementación (EN CURSO)
+- [ ] **Iteration 002**: Auditoría de dependencias y integración con ecosystem
+- [ ] **Iteration 003**: Definición de API y contratos de integración
 
-## Iteración 3 — Generators (JavaScript)
-- [ ] Generators para Bot/Canales/Orchestrator/Room/Format
-- [ ] Contratos de payload por canal (AppMessage/SysMessage/UIMessage)
-- [ ] Compatibilidad con AlephScriptClient (socket.io) desde JS generado
+### Fase de Implementación Core
+- [ ] **Iteration 004**: Implementación de bloques base AlephScript
+- [ ] **Iteration 005**: Generadores de código para diferentes targets
+- [ ] **Iteration 006**: Toolbox y categorización de bloques
 
-## Iteración 4 — Toolbox y UX Blockly
-- [ ] Categorías y orden de bloques
-- [ ] Tooltips y ayudas
-- [ ] Bloques de ejemplo y mini-snippets
+### Fase de Editor UI
+- [ ] **Iteration 007**: Configuración base del editor Angular
+- [ ] **Iteration 008**: Integración Blockly en la UI
+- [ ] **Iteration 009**: Sistema de persistencia y carga de proyectos
 
-## Iteración 5 — Ejemplos y Demos
-- [ ] Proyectos de ejemplo (workspaces) equivalentes a:
-  - [ ] Basic Bot Connection
-  - [ ] Multi-Channel Bot
-  - [ ] Orchestrator Pipeline
-  - [ ] Cross-Room Communication
-  - [ ] Dashboard Monitoring
-  - [ ] Complete System Demo
+### Fase de Testing y Validación
+- [ ] **Iteration 010**: Testing unitario de bloques
+- [ ] **Iteration 011**: Testing de integración con socket.io
+- [ ] **Iteration 012**: Validación con casos de uso reales
 
-## Iteración 6 — Integración con blockly-gamify-ui
-- [ ] Servicio AlephScript + Discovery (reusar/ajustar existente)
-- [ ] IFrame viewer para ejecutar/cargar proyectos
-- [ ] Postinstall: copiar dist a public_templates (patrón GamificationUI)
-
-## Iteración 7 — Testing y Calidad
-- [ ] Tests unitarios de generators
-- [ ] Pruebas de compilación y ejecución mínima (smoke)
-- [ ] Lint + formato + tipos estrictos
-
-## Iteración 8 — Documentación
-- [ ] README general con overview y quickstart
-- [ ] Guía de generators (API de bloques)
-- [ ] Ejemplos paso a paso y troubleshooting
-
-## Iteración 9 — Publicación
-- [ ] Versionado semántico
-- [ ] Build produccion y empaquetado tgz
-- [ ] Validación de instalación local y desde tarball
-
-## Iteración 10 — Feedback loop
-- [ ] Recoger feedback desde UIs hermanas (threejs/web-rtc/blockly)
-- [ ] Ajustes de DX y bloques adicionales según necesidades
+## Métricas y Estado
+- **Confianza del proyecto**: 7/10
+- **Complejidad técnica**: 8/10
+- **Dependencias externas**: 6/10
 
 ---
 
-Referencias de la codebase
-- Core/Clientes/Orquestación: `state-machine-mcp-driver/`
-- Servidor Socket.IO y ejemplos: `socket-gym/`
-- UIs Gamification y patrón de distribución: `threejs-gamify-ui/`, `web-rtc-gamify-ui/`
-- Homólogo Node-RED (inspiración de flujos y contratos): `blockly-alephscript-sdk/`
+## Instrucciones para Agentes
+
+1. **Siempre** abrir este archivo al inicio de sesión
+2. Ubicar la "Próxima Iteración a Trabajar" 
+3. Abrir el archivo de iteración correspondiente
+4. Seguir el flujo de 5 fases (F1–F5)
+5. Actualizar este checklist al completar cada fase
+
+## Enlaces Rápidos
+- Plantilla base: [templates/iteration_template.md](templates/iteration_template.md)
+- Documentación: [docs/](docs/)
+- Configuración del proyecto: [../package.json](../package.json)
