@@ -4,11 +4,22 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
+    "module": "CommonJS",
+    "target": "ES2022",
     "types": [
-      "jasmine"
-    ]
+      "jest",
+      "node",
+      "@testing-library/jest-dom"
+    ],
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true
   },
   "include": [
-    "src/**/*.ts"
+    "src/**/*.spec.ts",
+    "src/**/*.d.ts",
+    "src/setup-jest.ts"
+  ],
+  "exclude": [
+    "src/test.ts"
   ]
 }
