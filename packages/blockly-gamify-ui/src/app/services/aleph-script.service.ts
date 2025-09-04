@@ -55,7 +55,7 @@ export class AlephScriptService {
       
       // Register as UI wrapper
       this.emit('ui:register', {
-        type: 'node-red-wrapper',
+        type: 'blockly-wrapper',
         capabilities: ['iframe-embedding', 'network-discovery', 'instance-management'],
         version: '1.0.0'
       });
@@ -167,7 +167,7 @@ export class AlephScriptService {
   requestGameUI(gameId: string): void {
     this.emit('game:request-ui', {
       gameId,
-      wrapperType: 'node-red',
+      wrapperType: 'blockly',
       timestamp: new Date().toISOString()
     });
   }

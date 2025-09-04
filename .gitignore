@@ -1,6 +1,6 @@
 node_modules/
 **/dist/
 **/.angular/
-node-red-alephscript-sdk\packages\node-red-gamify-ui\dist
-node-red-alephscript-sdk\packages\node-red-gamify-ui\.angular
+packages\blockly-gamify-ui\dist
+packages\blockly-gamify-ui\.angular
 *.tgz

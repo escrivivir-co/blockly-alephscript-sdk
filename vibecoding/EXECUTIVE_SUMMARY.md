@@ -8,10 +8,10 @@
 
 ## 🎯 Objetivo del Proyecto
 
-Crear `node-red-alephscript-sdk`, un paquete dual que democratice el ecosistema AlephScript mediante integración nativa con Blockly:
+Crear `blockly-alephscript-sdk`, un paquete dual que democratice el ecosistema AlephScript mediante integración nativa con Blockly:
 
-1. **node-red-contrib-alephscript**: Nodos Blockly para todos los componentes AlephScript
-2. **node-red-gamify-ui**: Aplicación Angular para gestionar instancias Blockly con iframes de tipo AlephScript GamificationUI (en state-machine-mcp-server/src/ui). Estructura: Entorno Angular y escena para cargar instancias de node-red remotas (editor + ui)
+1. **blockly-contrib-alephscript**: Nodos Blockly para todos los componentes AlephScript
+2. **blockly-gamify-ui**: Aplicación Angular para gestionar instancias Blockly con iframes de tipo AlephScript GamificationUI (en state-machine-mcp-server/src/ui). Estructura: Entorno Angular y escena para cargar instancias de blockly remotas (editor + ui)
 
 ---
 
@@ -37,8 +37,8 @@ Crear `node-red-alephscript-sdk`, un paquete dual que democratice el ecosistema 
 - Patrón de distribución: Angular build → postinstall → public_templates → Express serving
 
 ### Blockly en el Ecosistema
-- **Instancias existentes**: `socket-gym/node-red/`, `socket-gym/alephscript/*/node-red-server/`
-- **Extensiones actuales**: `node-red-contrib-socketio-client-wt` (Socket.IO básico)
+- **Instancias existentes**: `socket-gym/blockly/`, `socket-gym/alephscript/*/blockly-server/`
+- **Extensiones actuales**: `blockly-contrib-socketio-client-wt` (Socket.IO básico)
 - **Gaps identificados**: No hay nodos específicos para AlephScript ecosystem
 
 ---
@@ -88,7 +88,7 @@ Crear `node-red-alephscript-sdk`, un paquete dual que democratice el ecosistema 
 
 ### Angular UI Architecture  
 ```
-node-red-gamify-ui/
+blockly-gamify-ui/
 ├── src/
 │   ├── app/
 │   │   ├── discovery/          # Blockly instance discovery
@@ -101,11 +101,11 @@ node-red-gamify-ui/
 
 ### Distribution Pattern
 ```
-npm install node-red-alephscript-sdk
+npm install blockly-alephscript-sdk
     ↓
 postinstall.cjs ejecuta en el paquete que consume la librería para colocar la dist en su carpeta public:
     ↓  
-dist/node-red-gamify-ui/ → public_templates/aleph-ui/
+dist/blockly-gamify-ui/ → public_templates/aleph-ui/
     ↓
 Express.static sirve Angular app
     ↓

@@ -25,7 +25,7 @@ module.exports = function (config) {
       suppressAll: true // removes the duplicated traces
     },
     coverageReporter: {
-      dir: require('path').join(__dirname, './coverage/node-red-gamify-ui'),
+      dir: require('path').join(__dirname, './coverage/blockly-gamify-ui'),
       subdir: '.',
       reporters: [
         { type: 'html' },

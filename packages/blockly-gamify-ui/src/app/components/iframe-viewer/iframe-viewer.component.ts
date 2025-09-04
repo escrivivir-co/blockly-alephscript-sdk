@@ -86,7 +86,7 @@ import { NodeRedInstance } from '../../models/interfaces';
             (load)="onFrameLoad()"
             (error)="onFrameError($event)"
             frameborder="0"
-            class="node-red-iframe">
+            class="blockly-iframe">
           </iframe>
         </mat-card-content>
       </mat-card>
@@ -138,7 +138,7 @@ import { NodeRedInstance } from '../../models/interfaces';
       overflow: hidden;
     }
     
-    .node-red-iframe {
+    .blockly-iframe {
       width: 100%;
       height: 100%;
       border: none;
@@ -241,7 +241,7 @@ export class IframeViewerComponent implements OnInit, OnDestroy {
       const iframe = this.iframeRef.nativeElement;
       if (iframe.contentDocument) {
         const title = iframe.contentDocument.title;
-        if (title && title.toLowerCase().includes('node-red')) {
+        if (title && title.toLowerCase().includes('blockly')) {
           console.log(`✅ Successfully loaded ${this.instance.name} ${this.viewType}`);
         }
       }

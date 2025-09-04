@@ -18,7 +18,7 @@
         "autoConnect": true,
         "features": [
             "messaging",
-            "node-red-integration"
+            "blockly-integration"
         ],
         "x": 350,
         "y": 100,
@@ -39,7 +39,7 @@
         "autoConnect": true,
         "features": [
             "messaging",
-            "node-red-integration"
+            "blockly-integration"
         ],
         "outputSelection": [
             "debug"
@@ -67,7 +67,7 @@
         "serverUrl": "http://localhost:3000",
         "namespace": "/runtime",
         "autoConnect": true,
-        "componentId": "node-red-app-channel",
+        "componentId": "blockly-app-channel",
         "stateFilters": [],
         "actionFilters": [],
         "x": 290,
@@ -264,7 +264,7 @@
         "type": "global-config",
         "env": [],
         "modules": {
-            "node-red-contrib-alephscript": "0.1.0"
+            "blockly-contrib-alephscript": "0.1.0"
         }
     }
 ]

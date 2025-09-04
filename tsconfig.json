@@ -11,10 +11,10 @@
   },
   "references": [
     {
-      "path": "./packages/node-red-contrib-alephscript"
+      "path": "./packages/blockly-contrib-alephscript"
     },
     {
-      "path": "./packages/node-red-gamify-ui"
+      "path": "./packages/blockly-gamify-ui"
     }
   ]
 }

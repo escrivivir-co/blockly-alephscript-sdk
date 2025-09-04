@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 /**
- * Postinstall script for node-red-gamify-ui
+ * Postinstall script for blockly-gamify-ui
  * Copies built Angular application to public_templates for distribution
  */
 function main() {
