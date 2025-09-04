@@ -5,6 +5,7 @@ import * as Blockly from 'blockly/core';
 import 'blockly/blocks';
 import { javascriptGenerator } from 'blockly/javascript';
 import '../blocks/socket-blocks';
+import '../blocks/bot-chat-blocks';
 
 @Component({
   selector: 'app-blockly-workspace',
@@ -19,6 +20,7 @@ export class BlocklyWorkspaceComponent implements OnInit, OnDestroy {
   private workspace?: Blockly.WorkspaceSvg;
   @Input() onCodeGenerated?: (code: string) => void;
   private toolboxConfig: any;
+  private currentProject: any = null;
 
   // Advanced professional toolbox with comprehensive blocks
   private toolbox = {
@@ -304,12 +306,97 @@ export class BlocklyWorkspaceComponent implements OnInit, OnDestroy {
     });
   }
 
-  private async loadToolboxConfig(): Promise<void> {
+  // Method to be called from main app to load specific project packs
+  async switchToProjectPack(projectName: string): Promise<void> {
     try {
-      this.toolboxConfig = await this.http.get('/assets/toolbox-config.json').toPromise();
+      const projectConfig = await this.http.get(`/assets/${projectName}.json`).toPromise();
+      await this.loadProjectPack(projectConfig);
+    } catch (error) {
+      console.error(`❌ Failed to switch to project pack "${projectName}":`, error);
+    }
+  }
+
+  private async loadToolboxConfig(toolboxFile = 'toolbox-config.json'): Promise<void> {
+    try {
+      this.toolboxConfig = await this.http.get(`/assets/${toolboxFile}`).toPromise();
+      console.log(`📦 Toolbox loaded: ${toolboxFile}`);
     } catch (error) {
       console.warn('Could not load external toolbox config, using default:', error);
       this.toolboxConfig = this.getDefaultToolbox();
+    }
+  }
+
+  // Load specialized blocks and generators
+  async loadCustomBlocks(blocksFile?: string): Promise<void> {
+    if (!blocksFile) return;
+    
+    try {
+      console.log(`🔧 Loading custom blocks from ${blocksFile}...`);
+      // Custom blocks are already imported - bot-chat-blocks.ts is loaded
+      console.log('✅ Custom blocks loaded successfully');
+    } catch (error) {
+      console.error('❌ Failed to load custom blocks:', error);
+    }
+  }
+
+  // Load runtime support files
+  async loadRuntimeSupport(runtimeFile?: string): Promise<void> {
+    if (!runtimeFile) return;
+    
+    try {
+      console.log(`⚙️ Loading runtime support from ${runtimeFile}...`);
+      
+      // Create script element to load runtime
+      const script = document.createElement('script');
+      script.src = `/assets/${runtimeFile}`;
+      script.onload = () => {
+        console.log('✅ Runtime support loaded successfully');
+      };
+      script.onerror = () => {
+        console.error('❌ Failed to load runtime support');
+      };
+      document.head.appendChild(script);
+    } catch (error) {
+      console.error('❌ Failed to load runtime support:', error);
+    }
+  }
+
+  // Load complete project pack (toolbox + blocks + runtime)
+  async loadProjectPack(projectConfig: any): Promise<void> {
+    try {
+      console.log(`🚀 Loading project pack: ${projectConfig.name}`);
+      this.currentProject = projectConfig;
+
+      // Load toolbox configuration
+      if (projectConfig.toolbox) {
+        await this.loadToolboxConfig(projectConfig.toolbox);
+      }
+
+      // Load custom blocks
+      if (projectConfig.blocks) {
+        await this.loadCustomBlocks(projectConfig.blocks);
+      }
+
+      // Load runtime support
+      if (projectConfig.runtime) {
+        await this.loadRuntimeSupport(projectConfig.runtime);
+      }
+
+      // Reinitialize Blockly with new toolbox
+      if (this.workspace) {
+        this.workspace.dispose();
+      }
+      this.initBlockly();
+
+      // Load workspace if provided
+      if (projectConfig.workspace) {
+        const workspaceResponse = await this.http.get(`/assets/${projectConfig.workspace}`, { responseType: 'text' }).toPromise();
+        this.loadProject(workspaceResponse as string);
+      }
+
+      console.log(`✅ Project pack "${projectConfig.name}" loaded successfully`);
+    } catch (error) {
+      console.error('❌ Failed to load project pack:', error);
     }
   }
 

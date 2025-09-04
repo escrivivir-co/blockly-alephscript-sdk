@@ -1,0 +1,50 @@
+{
+  "name": "Bot Chat System Demo",
+  "description": "A comprehensive demonstration of the Bot Chat System with Socket.io channels, intelligent bot responses, and real-time messaging capabilities.",
+  "version": "1.0.0",
+  "author": "Angular Blockly IDE",
+  "created": "2025-01-21T12:00:00Z",
+  "tags": ["bot", "chat", "socket.io", "real-time", "messaging"],
+  "toolbox": "bot-chat-toolbox.json",
+  "blocks": "bot-chat-blocks.ts",
+  "runtime": "bot-chat-runtime.js",
+  "workspace": "sample-bot-chat-project.xml",
+  "features": [
+    "🤖 Intelligent ChatBot with command handling",
+    "📡 Real-time Socket.io communication",
+    "💬 Message creation and processing", 
+    "🏠 Room-based chat system",
+    "🔌 Live connection management",
+    "📨 Event-driven message handling"
+  ],
+  "instructions": {
+    "setup": [
+      "1. Load the Bot Chat System toolbox configuration",
+      "2. Import the specialized blocks and generators", 
+      "3. Load the runtime classes for Socket.io support",
+      "4. Open the sample project workspace"
+    ],
+    "execution": [
+      "1. Click 'Execute' to run the bot chat system",
+      "2. The bot will connect to localhost:3001 (or simulation mode)",
+      "3. Join the 'general' room automatically",
+      "4. Send a welcome message to the channel",
+      "5. Listen for incoming messages and respond to commands"
+    ],
+    "testing": [
+      "1. Try typing '/help' to see available commands",
+      "2. Use '/time' to get current time response",
+      "3. Use '/joke' to get a programming joke",
+      "4. All messages will be logged to console",
+      "5. Works with real Socket.io server or simulation mode"
+    ]
+  },
+  "configuration": {
+    "serverUrl": "http://localhost:3001",
+    "defaultRoom": "general", 
+    "botName": "HelpBot",
+    "botAvatar": "🤖",
+    "commands": ["/help", "/time", "/joke", "/weather"],
+    "simulation": true
+  }
+}

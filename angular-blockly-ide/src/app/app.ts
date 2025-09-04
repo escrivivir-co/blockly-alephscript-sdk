@@ -69,6 +69,13 @@ export class App implements OnInit, OnDestroy {
     minimap: true
   };
   
+  // Project Pack Management
+  availableProjectPacks = [
+    { id: 'default', name: 'Default Toolbox', description: 'Standard Blockly blocks for general programming' },
+    { id: 'bot-chat-project', name: 'Bot Chat System', description: 'Specialized blocks for Socket.io bot communication' }
+  ];
+  currentProjectPack = 'default';
+  
   // Statistics
   projectStats = {
     blockCount: 0,
@@ -381,5 +388,30 @@ export class App implements OnInit, OnDestroy {
   updateEditorConfig(config: Partial<typeof this.editorConfig>): void {
     this.editorConfig = { ...this.editorConfig, ...config };
     // Apply configuration to Monaco Editor if needed
+  }
+
+  // Project Pack Methods
+  async switchProjectPack(packId: string): Promise<void> {
+    console.log(`🔄 Switching to project pack: ${packId}`);
+    this.currentProjectPack = packId;
+    
+    if (packId === 'default') {
+      // Reset to default toolbox
+      window.location.reload(); // Simple reset for now
+    } else {
+      // Load the specialized project pack
+      if (this.blocklyWorkspace) {
+        await this.blocklyWorkspace.switchToProjectPack(packId);
+      }
+    }
+  }
+
+  loadBotChatDemo(): void {
+    this.switchProjectPack('bot-chat-project');
+  }
+
+  getCurrentPackName(): string {
+    const pack = this.availableProjectPacks.find(p => p.id === this.currentProjectPack);
+    return pack ? pack.name : 'Unknown';
   }
 }

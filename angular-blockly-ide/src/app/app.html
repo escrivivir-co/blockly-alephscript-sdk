@@ -95,6 +95,31 @@
     </div>
 
     <div class="sidebar-section">
+      <h4>Project Packs</h4>
+      <div class="project-pack-selector">
+        <div class="current-pack">
+          <span class="pack-label">Current Pack:</span>
+          <span class="pack-name">{{ getCurrentPackName() }}</span>
+        </div>
+        <div class="pack-list">
+          <button 
+            *ngFor="let pack of availableProjectPacks"
+            class="btn btn-pack"
+            [class.active]="pack.id === currentProjectPack"
+            (click)="switchProjectPack(pack.id)">
+            {{ pack.name }}
+            <small>{{ pack.description }}</small>
+          </button>
+        </div>
+        <div class="pack-demo">
+          <button class="btn btn-success btn-full" (click)="loadBotChatDemo()">
+            🤖 Load Bot Chat Demo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
       <h4>File Operations</h4>
       <div class="file-operations">
         <input type="file" #fileInput (change)="onFileSelected($event)" accept=".xml,.json" style="display: none;">
