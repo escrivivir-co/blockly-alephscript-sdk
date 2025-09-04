@@ -42,7 +42,7 @@ A visual programming IDE built with Angular that combines Blockly for visual pro
 
 ### Dependencies
 - **Core Framework**: Angular 20+ with standalone components
-- **Visual Programming**: Blockly ^10.4.3 with JavaScript generator
+- **Visual Programming**: Blockly ^12.3.0 with JavaScript generator
 - **Code Editor**: Monaco Editor with TypeScript definitions
 - **Real-time Communication**: Socket.io-client ^4.7.2
 - **Reactive Programming**: RxJS ^7.8.1
@@ -73,7 +73,7 @@ src/app/
 
 ## Recent Changes
 - **2025-01-21**: Initial project setup with Angular 20
-- **2025-01-21**: Integrated Blockly 10.4.3 with comprehensive toolbox
+- **2025-01-21**: Integrated Blockly 12.3.0 with comprehensive toolbox
 - **2025-01-21**: Added Monaco Editor with JavaScript execution
 - **2025-01-21**: Implemented Socket.io client for real-time collaboration
 - **2025-01-21**: Created responsive IDE interface with split panels

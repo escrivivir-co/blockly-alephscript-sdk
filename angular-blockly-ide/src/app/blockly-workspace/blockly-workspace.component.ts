@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import * as Blockly from 'blockly';
+import * as Blockly from 'blockly/core';
+import 'blockly/blocks';
 import { javascriptGenerator } from 'blockly/javascript';
 
 @Component({
