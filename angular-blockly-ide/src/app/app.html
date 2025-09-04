@@ -1,0 +1,64 @@
+<div class="ide-container">
+  <!-- Header -->
+  <header class="header">
+    <h1>{{ title() }}</h1>
+    <div class="header-controls">
+      <div class="file-controls">
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept=".xml" style="display: none;">
+        <button class="btn btn-primary" (click)="fileInput.click()">Load Project</button>
+        <button class="btn btn-secondary" (click)="saveProject()">Save Project</button>
+        <button class="btn btn-danger" (click)="clearWorkspace()">Clear</button>
+      </div>
+      <div class="socket-controls">
+        <span class="connection-status" [class.connected]="isConnected" [class.disconnected]="!isConnected">
+          {{ isConnected ? 'Connected' : 'Disconnected' }}
+        </span>
+        @if (!isConnected) {
+          <button class="btn btn-success" (click)="connectSocket()">Connect</button>
+        } @else {
+          <button class="btn btn-warning" (click)="disconnectSocket()">Disconnect</button>
+        }
+      </div>
+    </div>
+  </header>
+
+  <!-- Main IDE Area -->
+  <div class="ide-main">
+    <!-- Left Panel - Blockly -->
+    <div class="ide-panel blockly-panel">
+      <div class="panel-header">
+        <h3>Visual Programming</h3>
+      </div>
+      <div class="panel-content">
+        <app-blockly-workspace [onCodeGenerated]="onCodeGenerated"></app-blockly-workspace>
+      </div>
+    </div>
+
+    <!-- Right Panel - Monaco Editor -->
+    <div class="ide-panel monaco-panel">
+      <div class="panel-header">
+        <h3>Generated JavaScript Code</h3>
+        <button class="btn btn-execute" (click)="executeGeneratedCode()">Execute Code</button>
+      </div>
+      <div class="panel-content">
+        <app-monaco-editor 
+          [code]="generatedCode" 
+          language="javascript" 
+          [readOnly]="false">
+        </app-monaco-editor>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-info">
+      <span>User ID: {{ currentUserId }}</span>
+      <span>Room: {{ currentRoomId }}</span>
+      <span class="separator">|</span>
+      <span>Angular Blockly IDE - Visual Programming Environment</span>
+    </div>
+  </footer>
+</div>
+
+<router-outlet />

@@ -1,0 +1,16 @@
+.blockly-container {
+  height: 100%;
+  width: 100%;
+  min-height: 500px;
+  border: 1px solid #ccc;
+}
+
+/* Override Blockly's default styling */
+.blocklyWorkspace {
+  background-color: #f8f9fa !important;
+}
+
+.blocklyToolboxDiv {
+  background-color: #ffffff !important;
+  border-right: 1px solid #ddd !important;
+}
