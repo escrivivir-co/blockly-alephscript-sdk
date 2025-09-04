@@ -11,7 +11,7 @@
 - [x] Scripts de desarrollo y producción
 
 ### ✅ Iteración 2: Foundation & Setup del Proyecto (COMPLETADA)incipal:** `node-red-alephscript-sdk`
-- **Librería 1:** `node-red-contrib-alephscript` - Node-RED contrib compatible con Node-RED latest
+- **Librería 1:** `node-red-contrib-alephscript` - Blockly contrib compatible con Blockly latest
 - **Librería 2:** `node-red-gamify-ui` - App Angular que implementa patrón GamificationUI
 
 ## 🎯 PROGRESO GENERAL DEL PROYECTO
@@ -49,7 +49,7 @@
 
 ### **node-red-gamify-ui** (Iteración 9-10)
 - [x] Angular app setup *(Iteración 9)*
-- [x] Node-RED discovery service *(Iteración 9)*
+- [x] Blockly discovery service *(Iteración 9)*
 - [x] Professional Material Design UI *(Iteración 9)*
 - [x] Priority-based port scanning system *(Iteración 9)*
 - [x] Quick/Full scan functionality *(Iteración 9)*
@@ -58,7 +58,7 @@
 - [x] Production build & postinstall scripts *(Iteración 10)*
 - [x] Testing with X+1 demo app *(Iteración 10)*
 - [x] GamificationUI implementation
-- [x] Node-RED network manager interface
+- [x] Blockly network manager interface
 - [x] Dashboard 2.0 integration
 - [x] Distribution via public_templates
 - [x] Integration testing con ecosystem principal
@@ -113,7 +113,7 @@ Documento de la iteración: [docs/iteration_01.md](docs/iteration_01.md)
 
 ### ✅ Iteración 3: Bot Node Implementation (COMPLETADA)
 - [x] **F1**: Análisis detallado de AlephScriptClient base
-- [x] **F2**: Diseño de Bot Node para Node-RED
+- [x] **F2**: Diseño de Bot Node para Blockly
 - [x] **F3**: Implementación de protocolo Socket.IO
 - [x] **F4**: Development y testing del Bot Node
 - [x] **F5**: Validación con socket-gym/ws-server
@@ -170,7 +170,7 @@ Documento de la iteración: [docs/iteration_01.md](docs/iteration_01.md)
 ### ✅ Iteración 7: Orchestrator Node Implementation (COMPLETADA)
 - [x] **F1**: Análisis de orchestrator.ts original
 - [x] **F2**: Diseño de Orchestrator Node central
-- [x] **F3**: Implementation de RxJS pipeline en Node-RED
+- [x] **F3**: Implementation de RxJS pipeline en Blockly
 - [x] **F4**: Cross-channel routing y coordination
 - [x] **F5**: Multi-bot scenario testing
 
@@ -223,15 +223,15 @@ Documento de la iteración: [docs/iteration_01.md](docs/iteration_01.md)
 ### ✅ Iteración 9: Angular UI Application Development (COMPLETADA)
 - [x] **F1**: Package distribution setup (postinstall.cjs + public_templates pattern)
 - [x] **F2**: Angular application con AlephScript integration (3-channel routing)
-- [x] **F3**: Node-RED discovery service + multi-instance management
+- [x] **F3**: Blockly discovery service + multi-instance management
 - [x] **F4**: AlephScriptWebUI class + MultiUIGameManager integration
 - [x] **F5**: Configuration testing + deployment validation + Integration testing
 
 **Entregables completados según .agents.md:**
-- [x] Angular application completa con Node-RED management UI
+- [x] Angular application completa con Blockly management UI
 - [x] Package distribution process: build → postinstall → public_templates
 - [x] AlephScriptWebUI class extending GamificationUI
-- [x] Network discovery service para Node-RED instances
+- [x] Network discovery service para Blockly instances
 - [x] Configuration example para xplus1-config.json integration
 - [x] Documentation completa del installation process
 - [x] Iframe management (editor/dashboard modes)  
@@ -272,7 +272,7 @@ Patrón identificado en `threejs-gamify-ui` aplicable a `node-red-gamify-ui`:
 
 ### 🏗️ **Arquitectura Target: node-red-contrib-alephscript**
 ```
-Node-RED Flow (Contrib Nodes):
+Blockly Flow (Contrib Nodes):
 [Bot Node] → [App Channel] → [Orchestrator] → Socket.IO Server
      ↓            ↓              ↓
 [UI Channel] ← [Sys Channel] ← [Dashboard 2.0 Panel]
@@ -281,7 +281,7 @@ Node-RED Flow (Contrib Nodes):
 ### 🎨 **Arquitectura Target: node-red-gamify-ui**
 ```
 Angular App (GamificationUI Wrapper):
-├── Node-RED Discovery Service
+├── Blockly Discovery Service
 ├── Multi-Instance Manager  
 ├── IFrame Router (Editor/Dashboard modes)
 ├── AlephScriptWebUI Class (extends GamificationUI)
@@ -293,7 +293,7 @@ Angular App (GamificationUI Wrapper):
 node-red-alephscript-sdk/
 ├── package.json (main package)
 ├── projects/
-│   ├── node-red-contrib-alephscript/ (Node-RED contrib)
+│   ├── node-red-contrib-alephscript/ (Blockly contrib)
 │   └── node-red-gamify-ui/ (Angular UI wrapper)
 └── scripts/
     └── postinstall.cjs (distribution automation)

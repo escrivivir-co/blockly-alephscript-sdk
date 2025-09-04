@@ -1,4 +1,4 @@
-# Executive Summary - Node-RED AlephScript SDK
+# Executive Summary - Blockly AlephScript SDK
 
 **Fecha**: 2025-01-03  
 **Documento**: Análisis inicial y plan de implementación  
@@ -8,10 +8,10 @@
 
 ## 🎯 Objetivo del Proyecto
 
-Crear `node-red-alephscript-sdk`, un paquete dual que democratice el ecosistema AlephScript mediante integración nativa con Node-RED:
+Crear `node-red-alephscript-sdk`, un paquete dual que democratice el ecosistema AlephScript mediante integración nativa con Blockly:
 
-1. **node-red-contrib-alephscript**: Nodos Node-RED para todos los componentes AlephScript
-2. **node-red-gamify-ui**: Aplicación Angular para gestionar instancias Node-RED con iframes de tipo AlephScript GamificationUI (en state-machine-mcp-server/src/ui). Estructura: Entorno Angular y escena para cargar instancias de node-red remotas (editor + ui)
+1. **node-red-contrib-alephscript**: Nodos Blockly para todos los componentes AlephScript
+2. **node-red-gamify-ui**: Aplicación Angular para gestionar instancias Blockly con iframes de tipo AlephScript GamificationUI (en state-machine-mcp-server/src/ui). Estructura: Entorno Angular y escena para cargar instancias de node-red remotas (editor + ui)
 
 ---
 
@@ -36,7 +36,7 @@ Crear `node-red-alephscript-sdk`, un paquete dual que democratice el ecosistema 
 - **ThreeJSGamificationUI**, **WebRTCGamificationUI**: UIs especializadas
 - Patrón de distribución: Angular build → postinstall → public_templates → Express serving
 
-### Node-RED en el Ecosistema
+### Blockly en el Ecosistema
 - **Instancias existentes**: `socket-gym/node-red/`, `socket-gym/alephscript/*/node-red-server/`
 - **Extensiones actuales**: `node-red-contrib-socketio-client-wt` (Socket.IO básico)
 - **Gaps identificados**: No hay nodos específicos para AlephScript ecosystem
@@ -70,7 +70,7 @@ Crear `node-red-alephscript-sdk`, un paquete dual que democratice el ecosistema 
 
 #### Sprint 4: Angular UI & Distribution
 **Target**: Aplicación completa + sistema distribución
-- Angular app para gestión Node-RED instances
+- Angular app para gestión Blockly instances
 - Discovery de instancias locales + iframe routing
 - Scripts postinstall siguiendo patrón GamificationUI
 - Documentación completa usuario/desarrollador
@@ -79,7 +79,7 @@ Crear `node-red-alephscript-sdk`, un paquete dual que democratice el ecosistema 
 
 ## 🏗️ Arquitectura Target
 
-### Node-RED Integration Flow
+### Blockly Integration Flow
 ```
 [Inject] → [Bot Node] → [App Channel] → [Orchestrator] → Socket.IO
             ↓              ↓               ↓
@@ -91,7 +91,7 @@ Crear `node-red-alephscript-sdk`, un paquete dual que democratice el ecosistema 
 node-red-gamify-ui/
 ├── src/
 │   ├── app/
-│   │   ├── discovery/          # Node-RED instance discovery
+│   │   ├── discovery/          # Blockly instance discovery
 │   │   ├── multi-manager/      # Multiple instance management
 │   │   ├── iframe-router/      # Editor/Dashboard routing
 │   │   └── aleph-integration/  # AlephScript communication
@@ -116,17 +116,17 @@ Disponible en http://localhost:PORT/aleph-ui
 
 ## 🎮 Casos de Uso Target
 
-### Para Desarrolladores Node-RED
+### Para Desarrolladores Blockly
 1. **Bot Simple**: [Inject] → [Bot Node] → [Debug]
 2. **Multi-Bot Communication**: Bot A → [Room] ← Bot B via Orchestrator  
 3. **System Monitoring**: [Sys Channel] → [Dashboard Gauge] (health checks)
 4. **UI Notifications**: [App Logic] → [UI Channel] → [Dashboard Toast]
 
 ### Para Usuarios Finales
-1. **Discovery**: Aplicación Angular descubre Node-RED instances en red local
+1. **Discovery**: Aplicación Angular descubre Blockly instances en red local
 2. **Editor Mode**: Cargar http://localhost:1880 en iframe para edición
 3. **Dashboard Mode**: Cargar http://localhost:1880/ui en iframe para uso
-4. **Multi-Instance**: Gestionar múltiples Node-RED simultáneamente
+4. **Multi-Instance**: Gestionar múltiples Blockly simultáneamente
 
 ---
 
@@ -137,7 +137,7 @@ Disponible en http://localhost:PORT/aleph-ui
 - **Prototipado rápido**: Drag & drop vs setup completo proyecto
 - **Reutilización**: Flows exportables/importables
 
-### Unificación Gestión Node-RED
+### Unificación Gestión Blockly
 - **Vista centralizada**: Una app para múltiples instancias
 - **Modo dual**: Editor + Dashboard en misma interfaz
 - **Coordinación**: AlephScript para comunicación entre instancias
@@ -152,19 +152,19 @@ Disponible en http://localhost:PORT/aleph-ui
 ## ⚠️ Riesgos Identificados
 
 ### Técnicos
-- **Complejidad RxJS**: Orchestrator streams en Node-RED pueden ser complejos
-- **Compatibilidad**: Múltiples versiones Node-RED en la red
+- **Complejidad RxJS**: Orchestrator streams en Blockly pueden ser complejos
+- **Compatibilidad**: Múltiples versiones Blockly en la red
 - **Performance**: iframes múltiples pueden impactar memoria
 
 ### De Producto  
-- **Adopción**: Curva aprendizaje para usuarios Node-RED tradicionales
+- **Adopción**: Curva aprendizaje para usuarios Blockly tradicionales
 - **Mantenimiento**: Dual package requiere testing en ambos contextos
 - **Dependencies**: Dependencia fuerte del ecosistema Socket.IO
 
 ### Mitigaciones
 - **Testing exhaustivo**: Cada sprint incluye pruebas de integración
 - **Documentación detallada**: Ejemplos paso a paso para cada caso de uso
-- **Feedback temprano**: Validación con instancias Node-RED reales desde Sprint 1
+- **Feedback temprano**: Validación con instancias Blockly reales desde Sprint 1
 
 ---
 
@@ -176,14 +176,14 @@ Disponible en http://localhost:PORT/aleph-ui
 - **Usabilidad**: Configuración nodos < 5 clicks
 
 ### Project-level  
-- **Integración**: Aplicación Angular carga cualquier Node-RED local
+- **Integración**: Aplicación Angular carga cualquier Blockly local
 - **Distribución**: Instalación automática via npm install
 - **Documentación**: 100% casos de uso documentados con ejemplos
 
 ### Adoption-level
-- **Developer**: Flujos Node-RED replicando funcionalidad bots existentes
-- **User**: Gestión exitosa ≥3 instancias Node-RED simultáneas
-- **Ecosystem**: Base para futuras extensiones AlephScript + Node-RED
+- **Developer**: Flujos Blockly replicando funcionalidad bots existentes
+- **User**: Gestión exitosa ≥3 instancias Blockly simultáneas
+- **Ecosystem**: Base para futuras extensiones AlephScript + Blockly
 
 ---
 
