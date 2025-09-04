@@ -4,3 +4,5 @@ node_modules/
 packages\blockly-gamify-ui\dist
 packages\blockly-gamify-ui\.angular
 *.tgz
+.angular
+.local

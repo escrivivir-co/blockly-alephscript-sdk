@@ -1,0 +1,101 @@
+<div class="editor-wrapper">
+  <div class="editor-header">
+    <div class="editor-title">
+      <h4>JavaScript Code Editor</h4>
+      <span class="editor-subtitle">Generated from Blockly blocks</span>
+    </div>
+    <div class="editor-actions">
+      <div class="theme-selector">
+        <label>Theme:</label>
+        <select (change)="onThemeChange($event)">
+          <option value="dark">Dark</option>
+          <option value="light">Light</option>
+        </select>
+      </div>
+      <div class="editor-buttons">
+        <button class="btn btn-format" (click)="formatCode()" title="Format Code (Ctrl+Shift+F)">
+          <span class="btn-icon">🎨</span>
+          Format
+        </button>
+        <button class="btn btn-execute" (click)="executeCode()" title="Execute Code (Ctrl+Enter)">
+          <span class="btn-icon">▶️</span>
+          Execute
+        </button>
+        <button class="btn debug-toggle" 
+                [class.active]="showDebugPanel"
+                (click)="toggleDebugPanel()" 
+                title="Toggle Debug Panel (F12)">
+          <span class="btn-icon">🐛</span>
+          Debug
+        </button>
+        <button class="btn btn-secondary" (click)="executeWithDebugger()" title="Debug Execute (F5)">
+          <span class="btn-icon">🔍</span>
+          Debug Run
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="editor-content" [class.editor-with-debug]="showDebugPanel">
+    <div #editorContainer class="editor-container"></div>
+    
+    <!-- Debug Panel -->
+    <div class="debug-panel-container" *ngIf="showDebugPanel">
+      <app-debug-panel 
+        [showPanel]="showDebugPanel"
+        [code]="getValue()"
+        (breakpointToggled)="toggleBreakpoint($event)">
+      </app-debug-panel>
+    </div>
+    
+    <!-- Execution Results Panel -->
+    <div class="execution-panel" *ngIf="showExecutionResults">
+      <div class="execution-header">
+        <h5>Execution Results</h5>
+        <button class="btn btn-close" (click)="showExecutionResults = false">×</button>
+      </div>
+      <div class="execution-content">
+        <div class="execution-info" *ngIf="lastExecution">
+          <div class="execution-status" 
+               [class.success]="!lastExecution.error" 
+               [class.error]="lastExecution.error">
+            <strong>
+              {{ lastExecution.error ? 'Error' : 'Success' }}
+            </strong>
+            <span class="execution-time" *ngIf="lastExecution.executionTime">
+              ({{ lastExecution.executionTime.toFixed(2) }}ms)
+            </span>
+          </div>
+          
+          <div class="execution-result" *ngIf="lastExecution.result !== undefined">
+            <strong>Result:</strong>
+            <pre>{{ formatResult(lastExecution.result) }}</pre>
+          </div>
+          
+          <div class="execution-error" *ngIf="lastExecution.error">
+            <strong>Error:</strong>
+            <pre class="error-message">{{ lastExecution.error }}</pre>
+          </div>
+          
+          <div class="execution-output" *ngIf="lastExecution.output && lastExecution.output.length > 0">
+            <strong>Console Output:</strong>
+            <pre class="console-output">{{ lastExecution.output.join('\n') }}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Status Bar -->
+  <div class="editor-status">
+    <div class="status-left">
+      <span class="language-info">JavaScript</span>
+      <span class="encoding-info">UTF-8</span>
+    </div>
+    <div class="status-right">
+      <span class="cursor-info" *ngIf="cursorPosition">
+        Line {{ cursorPosition.line }}, Column {{ cursorPosition.column }}
+      </span>
+    </div>
+  </div>
+</div>

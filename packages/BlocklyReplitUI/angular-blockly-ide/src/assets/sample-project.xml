@@ -1,0 +1,151 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="socket_connection">socket</variable>
+    <variable id="counter">counter</variable>
+  </variables>
+  <block type="variables_set" id="init_socket" x="20" y="20">
+    <field name="VAR" id="socket_connection">socket</field>
+    <value name="VALUE">
+      <block type="socketio_create_connection" id="create_socket">
+        <value name="URL">
+          <block type="text" id="socket_url">
+            <field name="TEXT">http://localhost:3001</field>
+          </block>
+        </value>
+        <value name="OPTIONS">
+          <block type="text" id="socket_options">
+            <field name="TEXT">{}</field>
+          </block>
+        </value>
+      </block>
+    </value>
+    <next>
+      <block type="variables_set" id="init_counter">
+        <field name="VAR" id="counter">counter</field>
+        <value name="VALUE">
+          <block type="math_number" id="counter_init">
+            <field name="NUM">0</field>
+          </block>
+        </value>
+        <next>
+          <block type="debug_breakpoint" id="breakpoint_1">
+            <next>
+              <block type="text_print" id="hello_message">
+                <value name="TEXT">
+                  <block type="text" id="hello_text">
+                    <field name="TEXT">🚀 Socket.IO Client Started!</field>
+                  </block>
+                </value>
+                <next>
+                  <block type="socketio_on" id="listen_message">
+                    <value name="SOCKET">
+                      <block type="variables_get" id="get_socket">
+                        <field name="VAR" id="socket_connection">socket</field>
+                      </block>
+                    </value>
+                    <value name="EVENT">
+                      <block type="text" id="event_name">
+                        <field name="TEXT">message</field>
+                      </block>
+                    </value>
+                    <statement name="CALLBACK">
+                      <block type="debug_log" id="log_received">
+                        <value name="MESSAGE">
+                          <block type="text_join" id="join_message">
+                            <mutation items="2"></mutation>
+                            <value name="ADD0">
+                              <block type="text" id="prefix_text">
+                                <field name="TEXT">📨 Received: </field>
+                              </block>
+                            </value>
+                            <value name="ADD1">
+                              <block type="text" id="data_placeholder">
+                                <field name="TEXT">data</field>
+                              </block>
+                            </value>
+                          </block>
+                        </value>
+                        <value name="LEVEL">
+                          <block type="text" id="log_level">
+                            <field name="TEXT">info</field>
+                          </block>
+                        </value>
+                        <next>
+                          <block type="math_change" id="increment_counter">
+                            <field name="VAR" id="counter">counter</field>
+                            <value name="DELTA">
+                              <block type="math_number" id="increment_value">
+                                <field name="NUM">1</field>
+                              </block>
+                            </value>
+                          </block>
+                        </next>
+                      </block>
+                    </statement>
+                    <next>
+                      <block type="controls_repeat_ext" id="send_loop">
+                        <value name="TIMES">
+                          <block type="math_number" id="loop_count">
+                            <field name="NUM">3</field>
+                          </block>
+                        </value>
+                        <statement name="DO">
+                          <block type="socketio_emit" id="emit_message">
+                            <value name="SOCKET">
+                              <block type="variables_get" id="get_socket_2">
+                                <field name="VAR" id="socket_connection">socket</field>
+                              </block>
+                            </value>
+                            <value name="EVENT">
+                              <block type="text" id="emit_event">
+                                <field name="TEXT">test</field>
+                              </block>
+                            </value>
+                            <value name="DATA">
+                              <block type="text_join" id="test_data">
+                                <mutation items="3"></mutation>
+                                <value name="ADD0">
+                                  <block type="text" id="test_prefix">
+                                    <field name="TEXT">Hello from Blockly IDE - Message #</field>
+                                  </block>
+                                </value>
+                                <value name="ADD1">
+                                  <block type="variables_get" id="get_counter">
+                                    <field name="VAR" id="counter">counter</field>
+                                  </block>
+                                </value>
+                                <value name="ADD2">
+                                  <block type="text" id="timestamp">
+                                    <field name="TEXT"> at </field>
+                                  </block>
+                                </value>
+                              </block>
+                            </value>
+                            <next>
+                              <block type="debug_log" id="log_sent">
+                                <value name="MESSAGE">
+                                  <block type="text" id="sent_message">
+                                    <field name="TEXT">📤 Message sent to server</field>
+                                  </block>
+                                </value>
+                                <value name="LEVEL">
+                                  <block type="text" id="sent_level">
+                                    <field name="TEXT">log</field>
+                                  </block>
+                                </value>
+                              </block>
+                            </next>
+                          </block>
+                        </statement>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </next>
+  </block>
+</xml>
