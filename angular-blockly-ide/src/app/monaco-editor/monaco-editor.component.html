@@ -21,12 +21,32 @@
           <span class="btn-icon">▶️</span>
           Execute
         </button>
+        <button class="btn debug-toggle" 
+                [class.active]="showDebugPanel"
+                (click)="toggleDebugPanel()" 
+                title="Toggle Debug Panel (F12)">
+          <span class="btn-icon">🐛</span>
+          Debug
+        </button>
+        <button class="btn btn-secondary" (click)="executeWithDebugger()" title="Debug Execute (F5)">
+          <span class="btn-icon">🔍</span>
+          Debug Run
+        </button>
       </div>
     </div>
   </div>
   
-  <div class="editor-content">
+  <div class="editor-content" [class.editor-with-debug]="showDebugPanel">
     <div #editorContainer class="editor-container"></div>
+    
+    <!-- Debug Panel -->
+    <div class="debug-panel-container" *ngIf="showDebugPanel">
+      <app-debug-panel 
+        [showPanel]="showDebugPanel"
+        [code]="getValue()"
+        (breakpointToggled)="toggleBreakpoint($event)">
+      </app-debug-panel>
+    </div>
     
     <!-- Execution Results Panel -->
     <div class="execution-panel" *ngIf="showExecutionResults">

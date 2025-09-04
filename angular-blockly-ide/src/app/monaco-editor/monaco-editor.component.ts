@@ -2,6 +2,7 @@ import { Component, OnInit, OnDestroy, ViewChild, ElementRef, Input, Output, Eve
 import { CommonModule } from '@angular/common';
 import * as monaco from 'monaco-editor';
 import { Subject } from 'rxjs';
+import { DebugPanelComponent } from '../debug/debug-panel.component';
 
 export interface CodeExecutionResult {
   result?: any;
@@ -19,7 +20,7 @@ export interface CodeError {
 @Component({
   selector: 'app-monaco-editor',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, DebugPanelComponent],
   templateUrl: './monaco-editor.component.html',
   styleUrls: ['./monaco-editor.component.css']
 })
@@ -46,6 +47,11 @@ export class MonacoEditorComponent implements OnInit, OnDestroy {
   showExecutionResults = false;
   lastExecution?: CodeExecutionResult;
   cursorPosition?: { line: number; column: number };
+  
+  // Debug functionality
+  showDebugPanel = false;
+  debugBreakpoints: Set<number> = new Set();
+  debugDecorations: string[] = [];
 
   ngOnInit(): void {
     this.initMonaco();
@@ -214,6 +220,16 @@ export class MonacoEditorComponent implements OnInit, OnDestroy {
         line: e.position.lineNumber,
         column: e.position.column
       };
+    });
+
+    // Add breakpoint support - click on line number margin
+    this.editor.onMouseDown((e) => {
+      if (e.target.type === monaco.editor.MouseTargetType.GUTTER_LINE_NUMBERS) {
+        const lineNumber = e.target.position?.lineNumber;
+        if (lineNumber) {
+          this.toggleBreakpoint(lineNumber);
+        }
+      }
     });
   }
 
@@ -441,5 +457,95 @@ export class MonacoEditorComponent implements OnInit, OnDestroy {
     const target = event.target as HTMLSelectElement;
     const theme = target.value === 'dark' ? 'dark' : 'light';
     this.setTheme(theme);
+  }
+
+  // Debug Functions
+  toggleDebugPanel(): void {
+    this.showDebugPanel = !this.showDebugPanel;
+  }
+
+  toggleBreakpoint(lineNumber: number): void {
+    if (this.debugBreakpoints.has(lineNumber)) {
+      this.debugBreakpoints.delete(lineNumber);
+    } else {
+      this.debugBreakpoints.add(lineNumber);
+    }
+    this.updateBreakpointDecorations();
+  }
+
+  setBreakpoint(lineNumber: number): void {
+    this.debugBreakpoints.add(lineNumber);
+    this.updateBreakpointDecorations();
+  }
+
+  removeBreakpoint(lineNumber: number): void {
+    this.debugBreakpoints.delete(lineNumber);
+    this.updateBreakpointDecorations();
+  }
+
+  private updateBreakpointDecorations(): void {
+    if (!this.editor) return;
+
+    const decorations: monaco.editor.IModelDeltaDecoration[] = [];
+    
+    this.debugBreakpoints.forEach(lineNumber => {
+      decorations.push({
+        range: new monaco.Range(lineNumber, 1, lineNumber, 1),
+        options: {
+          isWholeLine: true,
+          className: 'debug-breakpoint-line',
+          glyphMarginClassName: 'debug-breakpoint-glyph',
+          glyphMarginHoverMessage: { value: 'Breakpoint' }
+        }
+      });
+    });
+
+    this.debugDecorations = this.editor.deltaDecorations(this.debugDecorations, decorations);
+  }
+
+  executeWithDebugger(): void {
+    if (!this.editor) return;
+
+    const code = this.editor.getValue();
+    
+    // Add debugger statements at breakpoint lines
+    const lines = code.split('\n');
+    let instrumentedCode = '';
+    
+    lines.forEach((line, index) => {
+      const lineNumber = index + 1;
+      if (this.debugBreakpoints.has(lineNumber)) {
+        instrumentedCode += `debugger; // Breakpoint at line ${lineNumber}\n`;
+      }
+      instrumentedCode += line + '\n';
+    });
+
+    // Execute the instrumented code
+    this.captureConsole();
+    
+    try {
+      const func = new Function(instrumentedCode);
+      const result = func();
+      
+      this.lastExecution = {
+        result,
+        output: [...this.consoleOutput],
+        executionTime: 0
+      };
+      this.showExecutionResults = true;
+    } catch (error: any) {
+      this.lastExecution = {
+        error: error.message,
+        output: [...this.consoleOutput],
+        executionTime: 0
+      };
+      this.showExecutionResults = true;
+    } finally {
+      this.restoreConsole();
+    }
+  }
+
+  getValue(): string {
+    return this.editor?.getValue() || '';
   }
 }

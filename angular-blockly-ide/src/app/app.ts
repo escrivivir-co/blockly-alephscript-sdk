@@ -1,6 +1,7 @@
 import { Component, signal, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
 import { RouterOutlet } from '@angular/router';
 import { BlocklyWorkspaceComponent } from './blockly-workspace/blockly-workspace.component';
 import { MonacoEditorComponent } from './monaco-editor/monaco-editor.component';
@@ -29,7 +30,7 @@ export interface ProjectData {
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, FormsModule, RouterOutlet, BlocklyWorkspaceComponent, MonacoEditorComponent],
+  imports: [CommonModule, FormsModule, HttpClientModule, RouterOutlet, BlocklyWorkspaceComponent, MonacoEditorComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

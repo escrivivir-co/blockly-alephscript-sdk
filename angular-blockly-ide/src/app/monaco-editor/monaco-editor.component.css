@@ -362,3 +362,58 @@
   outline: 2px solid #007acc;
   outline-offset: 2px;
 }
+
+/* Debug Breakpoints */
+.debug-breakpoint-glyph {
+  background: #e51400 !important;
+  border-radius: 50%;
+  width: 16px !important;
+  height: 16px !important;
+  margin-left: 2px !important;
+  margin-top: 2px !important;
+}
+
+.debug-breakpoint-glyph::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+}
+
+.debug-breakpoint-line {
+  background: rgba(229, 20, 0, 0.1) !important;
+  border-left: 3px solid #e51400 !important;
+}
+
+/* Debug Panel Integration */
+.editor-with-debug {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 1px;
+  height: 100%;
+}
+
+.editor-with-debug .editor-container {
+  grid-column: 1;
+}
+
+.debug-panel-container {
+  grid-column: 2;
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-color);
+}
+
+/* Debug Toggle Button */
+.debug-toggle {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  color: white;
+}
+
+.debug-toggle.active {
+  background: linear-gradient(135deg, #51cf66 0%, #40c057 100%);
+}

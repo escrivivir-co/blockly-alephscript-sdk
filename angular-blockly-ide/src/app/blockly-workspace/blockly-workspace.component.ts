@@ -1,8 +1,10 @@
 import { Component, OnInit, OnDestroy, ViewChild, ElementRef, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 import * as Blockly from 'blockly/core';
 import 'blockly/blocks';
 import { javascriptGenerator } from 'blockly/javascript';
+import '../blocks/socket-blocks';
 
 @Component({
   selector: 'app-blockly-workspace',
@@ -16,6 +18,7 @@ export class BlocklyWorkspaceComponent implements OnInit, OnDestroy {
   
   private workspace?: Blockly.WorkspaceSvg;
   @Input() onCodeGenerated?: (code: string) => void;
+  private toolboxConfig: any;
 
   // Advanced professional toolbox with comprehensive blocks
   private toolbox = {
@@ -293,8 +296,25 @@ export class BlocklyWorkspaceComponent implements OnInit, OnDestroy {
     ]
   };
 
+  constructor(private http: HttpClient) {}
+
   ngOnInit(): void {
-    this.initBlockly();
+    this.loadToolboxConfig().then(() => {
+      this.initBlockly();
+    });
+  }
+
+  private async loadToolboxConfig(): Promise<void> {
+    try {
+      this.toolboxConfig = await this.http.get('/assets/toolbox-config.json').toPromise();
+    } catch (error) {
+      console.warn('Could not load external toolbox config, using default:', error);
+      this.toolboxConfig = this.getDefaultToolbox();
+    }
+  }
+
+  private getDefaultToolbox(): any {
+    return this.toolbox; // Fallback to embedded toolbox
   }
 
   ngOnDestroy(): void {
@@ -305,7 +325,7 @@ export class BlocklyWorkspaceComponent implements OnInit, OnDestroy {
 
   private initBlockly(): void {
     this.workspace = Blockly.inject(this.blocklyDiv.nativeElement, {
-      toolbox: this.toolbox,
+      toolbox: this.toolboxConfig || this.toolbox,
       collapse: true,
       comments: true,
       disable: true,

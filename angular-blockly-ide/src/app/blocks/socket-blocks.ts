@@ -1,5 +1,5 @@
 import * as Blockly from 'blockly/core';
-import { javascriptGenerator } from 'blockly/javascript';
+import { javascriptGenerator, Order } from 'blockly/javascript';
 
 // Socket.IO Connection Block
 Blockly.Blocks['socketio_create_connection'] = {
@@ -19,11 +19,11 @@ Blockly.Blocks['socketio_create_connection'] = {
 };
 
 javascriptGenerator.forBlock['socketio_create_connection'] = function(block, generator) {
-  const url = generator.valueToCode(block, 'URL', javascriptGenerator.ORDER_ATOMIC) || '"http://localhost:3000"';
-  const options = generator.valueToCode(block, 'OPTIONS', javascriptGenerator.ORDER_ATOMIC) || '{}';
+  const url = generator.valueToCode(block, 'URL', Order.ATOMIC) || '"http://localhost:3000"';
+  const options = generator.valueToCode(block, 'OPTIONS', Order.ATOMIC) || '{}';
   
   const code = `io(${url}, ${options})`;
-  return [code, javascriptGenerator.ORDER_FUNCTION_CALL];
+  return [code, Order.FUNCTION_CALL];
 };
 
 // Socket.IO Emit Block
@@ -48,9 +48,9 @@ Blockly.Blocks['socketio_emit'] = {
 };
 
 javascriptGenerator.forBlock['socketio_emit'] = function(block, generator) {
-  const socket = generator.valueToCode(block, 'SOCKET', javascriptGenerator.ORDER_MEMBER) || 'socket';
-  const event = generator.valueToCode(block, 'EVENT', javascriptGenerator.ORDER_ATOMIC) || '"message"';
-  const data = generator.valueToCode(block, 'DATA', javascriptGenerator.ORDER_ATOMIC) || 'null';
+  const socket = generator.valueToCode(block, 'SOCKET', Order.MEMBER) || 'socket';
+  const event = generator.valueToCode(block, 'EVENT', Order.ATOMIC) || '"message"';
+  const data = generator.valueToCode(block, 'DATA', Order.ATOMIC) || 'null';
   
   const code = `${socket}.emit(${event}, ${data});\n`;
   return code;
@@ -78,8 +78,8 @@ Blockly.Blocks['socketio_on'] = {
 };
 
 javascriptGenerator.forBlock['socketio_on'] = function(block, generator) {
-  const socket = generator.valueToCode(block, 'SOCKET', javascriptGenerator.ORDER_MEMBER) || 'socket';
-  const event = generator.valueToCode(block, 'EVENT', javascriptGenerator.ORDER_ATOMIC) || '"message"';
+  const socket = generator.valueToCode(block, 'SOCKET', Order.MEMBER) || 'socket';
+  const event = generator.valueToCode(block, 'EVENT', Order.ATOMIC) || '"message"';
   const callback = generator.statementToCode(block, 'CALLBACK');
   
   const code = `${socket}.on(${event}, function(data) {\n${callback}});\n`;
@@ -102,7 +102,7 @@ Blockly.Blocks['socketio_disconnect'] = {
 };
 
 javascriptGenerator.forBlock['socketio_disconnect'] = function(block, generator) {
-  const socket = generator.valueToCode(block, 'SOCKET', javascriptGenerator.ORDER_MEMBER) || 'socket';
+  const socket = generator.valueToCode(block, 'SOCKET', Order.MEMBER) || 'socket';
   
   const code = `${socket}.disconnect();\n`;
   return code;
@@ -144,8 +144,8 @@ Blockly.Blocks['debug_log'] = {
 };
 
 javascriptGenerator.forBlock['debug_log'] = function(block, generator) {
-  const message = generator.valueToCode(block, 'MESSAGE', javascriptGenerator.ORDER_ATOMIC) || '""';
-  const level = generator.valueToCode(block, 'LEVEL', javascriptGenerator.ORDER_ATOMIC) || '"log"';
+  const message = generator.valueToCode(block, 'MESSAGE', Order.ATOMIC) || '""';
+  const level = generator.valueToCode(block, 'LEVEL', Order.ATOMIC) || '"log"';
   
   const code = `console[${level}](${message});\n`;
   return code;
@@ -170,8 +170,8 @@ Blockly.Blocks['debug_assert'] = {
 };
 
 javascriptGenerator.forBlock['debug_assert'] = function(block, generator) {
-  const condition = generator.valueToCode(block, 'CONDITION', javascriptGenerator.ORDER_ATOMIC) || 'false';
-  const message = generator.valueToCode(block, 'MESSAGE', javascriptGenerator.ORDER_ATOMIC) || '"Assertion failed"';
+  const condition = generator.valueToCode(block, 'CONDITION', Order.ATOMIC) || 'false';
+  const message = generator.valueToCode(block, 'MESSAGE', Order.ATOMIC) || '"Assertion failed"';
   
   const code = `console.assert(${condition}, ${message});\n`;
   return code;
