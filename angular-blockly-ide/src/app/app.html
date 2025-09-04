@@ -1,44 +1,148 @@
-<div class="ide-container">
-  <!-- Header -->
-  <header class="header">
-    <h1>{{ title() }}</h1>
-    <div class="header-controls">
-      <div class="file-controls">
-        <input type="file" #fileInput (change)="onFileSelected($event)" accept=".xml" style="display: none;">
-        <button class="btn btn-primary" (click)="fileInput.click()">Load Project</button>
-        <button class="btn btn-secondary" (click)="saveProject()">Save Project</button>
-        <button class="btn btn-danger" (click)="clearWorkspace()">Clear</button>
-      </div>
-      <div class="socket-controls">
-        <span class="connection-status" [class.connected]="isConnected" [class.disconnected]="!isConnected">
-          {{ isConnected ? 'Connected' : 'Disconnected' }}
+<div class="ide-container" [class.sidebar-hidden]="!showSidebar" [attr.data-theme]="activeTheme">
+  <!-- Advanced Header -->
+  <header class="advanced-header">
+    <div class="header-left">
+      <button class="sidebar-toggle" (click)="toggleSidebar()" title="Toggle Sidebar">
+        <span class="hamburger-icon">☰</span>
+      </button>
+      <h1 class="app-title">{{ title() }}</h1>
+      <div class="project-info" *ngIf="currentProject">
+        <span class="project-name">{{ currentProject.metadata.name }}</span>
+        <span class="project-version">v{{ currentProject.metadata.version }}</span>
+        <span class="auto-save-indicator" *ngIf="projectStats.lastSaved">
+          Last saved: {{ projectStats.lastSaved | date:'short' }}
         </span>
-        @if (!isConnected) {
-          <button class="btn btn-success" (click)="connectSocket()">Connect</button>
-        } @else {
-          <button class="btn btn-warning" (click)="disconnectSocket()">Disconnect</button>
-        }
+      </div>
+    </div>
+    
+    <div class="header-center">
+      <div class="project-stats">
+        <div class="stat-item">
+          <span class="stat-label">Blocks:</span>
+          <span class="stat-value">{{ projectStats.blockCount }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Lines:</span>
+          <span class="stat-value">{{ projectStats.codeLines }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="theme-switcher">
+        <button class="theme-btn" 
+                [class.active]="activeTheme === 'dark'" 
+                (click)="switchTheme('dark')" 
+                title="Dark Theme">🌙</button>
+        <button class="theme-btn" 
+                [class.active]="activeTheme === 'light'" 
+                (click)="switchTheme('light')" 
+                title="Light Theme">☀️</button>
+      </div>
+      
+      <div class="collaboration-status">
+        <div class="connection-indicator" [class.connected]="isConnected" [class.disconnected]="!isConnected">
+          <span class="status-dot"></span>
+          <span class="status-text">{{ isConnected ? 'Connected' : 'Offline' }}</span>
+        </div>
+        <button class="connection-btn" 
+                [class.connect]="!isConnected" 
+                [class.disconnect]="isConnected"
+                (click)="isConnected ? disconnectSocket() : connectSocket()">
+          {{ isConnected ? 'Disconnect' : 'Connect' }}
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- Main IDE Area -->
-  <div class="ide-main">
-    <!-- Left Panel - Blockly -->
-    <div class="ide-panel blockly-panel">
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.visible]="showSidebar">
+    <div class="sidebar-section">
+      <h3>Projects</h3>
+      <div class="project-actions">
+        <button class="btn btn-primary btn-full" (click)="openNewProjectDialog()">
+          ➕ New Project
+        </button>
+        <button class="btn btn-secondary btn-full" (click)="openExportDialog()">
+          📤 Export
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-section" *ngIf="recentProjects.length > 0">
+      <h4>Recent Projects</h4>
+      <div class="recent-projects">
+        <div class="project-item" 
+             *ngFor="let project of recentProjects" 
+             [class.active]="currentProject && currentProject.metadata.id === project.id">
+          <div class="project-info">
+            <div class="project-name">{{ project.name }}</div>
+            <div class="project-meta">
+              <span class="project-author">{{ project.author }}</span>
+              <span class="project-date">{{ project.lastModified | date:'short' }}</span>
+            </div>
+            <div class="project-stats">
+              <span class="blocks-count">{{ project.blockCount || 0 }} blocks</span>
+              <span class="lines-count">{{ project.codeLines || 0 }} lines</span>
+            </div>
+          </div>
+          <div class="project-actions">
+            <button class="btn-icon" (click)="loadProject(project)" title="Load Project">📂</button>
+            <button class="btn-icon btn-danger" (click)="deleteProject(project)" title="Delete Project">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <h4>File Operations</h4>
+      <div class="file-operations">
+        <input type="file" #fileInput (change)="onFileSelected($event)" accept=".xml,.json" style="display: none;">
+        <button class="btn btn-outline btn-full" (click)="fileInput.click()">
+          📁 Load from File
+        </button>
+        <button class="btn btn-outline btn-full" (click)="saveProject()" [disabled]="!currentProject">
+          💾 Save to File
+        </button>
+        <button class="btn btn-danger btn-full" (click)="clearWorkspace()">
+          🗑️ Clear Workspace
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main IDE Content -->
+  <main class="ide-main" [class.sidebar-visible]="showSidebar">
+    <!-- Blockly Panel -->
+    <section class="ide-panel blockly-panel">
       <div class="panel-header">
-        <h3>Visual Programming</h3>
+        <div class="panel-title">
+          <h3>Visual Programming</h3>
+          <span class="panel-subtitle">Drag and drop blocks to create your program</span>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-outline" (click)="clearWorkspace()" title="Clear Workspace">
+            Clear
+          </button>
+        </div>
       </div>
       <div class="panel-content">
         <app-blockly-workspace [onCodeGenerated]="onCodeGenerated"></app-blockly-workspace>
       </div>
-    </div>
+    </section>
 
-    <!-- Right Panel - Monaco Editor -->
-    <div class="ide-panel monaco-panel">
+    <!-- Monaco Editor Panel -->
+    <section class="ide-panel monaco-panel">
       <div class="panel-header">
-        <h3>Generated JavaScript Code</h3>
-        <button class="btn btn-execute" (click)="executeGeneratedCode()">Execute Code</button>
+        <div class="panel-title">
+          <h3>Generated JavaScript Code</h3>
+          <span class="panel-subtitle">Live code generation from your blocks</span>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-success" (click)="executeGeneratedCode()" title="Execute Code">
+            ▶️ Execute
+          </button>
+        </div>
       </div>
       <div class="panel-content">
         <app-monaco-editor 
@@ -47,18 +151,113 @@
           [readOnly]="false">
         </app-monaco-editor>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-info">
-      <span>User ID: {{ currentUserId }}</span>
-      <span>Room: {{ currentRoomId }}</span>
-      <span class="separator">|</span>
-      <span>Angular Blockly IDE - Visual Programming Environment</span>
+  <!-- Status Bar -->
+  <footer class="status-bar">
+    <div class="status-left">
+      <span class="user-info">{{ currentUserId }}</span>
+      <span class="room-info" *ngIf="isConnected">Room: {{ currentRoomId }}</span>
+    </div>
+    <div class="status-center">
+      <span class="ready-status">Ready</span>
+    </div>
+    <div class="status-right">
+      <span class="version-info">Angular Blockly IDE</span>
     </div>
   </footer>
+</div>
+
+<!-- New Project Dialog -->
+<div class="modal-overlay" *ngIf="showNewProjectDialog" (click)="closeNewProjectDialog()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Create New Project</h3>
+      <button class="modal-close" (click)="closeNewProjectDialog()">×</button>
+    </div>
+    <div class="modal-body">
+      <form (ngSubmit)="createNewProject()">
+        <div class="form-group">
+          <label for="projectName">Project Name *</label>
+          <input type="text" 
+                 id="projectName" 
+                 [(ngModel)]="newProjectForm.name" 
+                 name="name"
+                 placeholder="Enter project name"
+                 required>
+        </div>
+        <div class="form-group">
+          <label for="projectDescription">Description</label>
+          <textarea id="projectDescription" 
+                    [(ngModel)]="newProjectForm.description" 
+                    name="description"
+                    placeholder="Describe your project"
+                    rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="projectAuthor">Author</label>
+          <input type="text" 
+                 id="projectAuthor" 
+                 [(ngModel)]="newProjectForm.author" 
+                 name="author"
+                 placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="projectTags">Tags</label>
+          <input type="text" 
+                 id="projectTags" 
+                 [(ngModel)]="newProjectForm.tags" 
+                 name="tags"
+                 placeholder="game, education, algorithm (comma separated)">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" (click)="closeNewProjectDialog()">
+            Cancel
+          </button>
+          <button type="submit" class="btn btn-primary">
+            Create Project
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Export Dialog -->
+<div class="modal-overlay" *ngIf="showExportDialog" (click)="closeExportDialog()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Export Project</h3>
+      <button class="modal-close" (click)="closeExportDialog()">×</button>
+    </div>
+    <div class="modal-body">
+      <p>Choose the format to export your project:</p>
+      <div class="export-options">
+        <button class="export-option" (click)="exportProject('json')">
+          <div class="option-icon">📄</div>
+          <div class="option-info">
+            <h4>JSON Format</h4>
+            <p>Complete project with metadata</p>
+          </div>
+        </button>
+        <button class="export-option" (click)="exportProject('xml')">
+          <div class="option-icon">📜</div>
+          <div class="option-info">
+            <h4>XML Format</h4>
+            <p>Blockly workspace only</p>
+          </div>
+        </button>
+        <button class="export-option" (click)="exportProject('js')">
+          <div class="option-icon">⚡</div>
+          <div class="option-info">
+            <h4>JavaScript</h4>
+            <p>Generated code only</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <router-outlet />

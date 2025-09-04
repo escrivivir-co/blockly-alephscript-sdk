@@ -49,6 +49,11 @@ export class SocketService {
     this.socket.emit('workspace-change', { workspaceXml, userId });
   }
 
+  // Broadcast workspace changes to all users in room
+  broadcastWorkspaceChange(userId: string, workspaceXml: string): void {
+    this.socket.emit('workspace-change', { userId, workspaceXml });
+  }
+
   // Listen for workspace changes from other users
   onWorkspaceChange(): Observable<any> {
     return new Observable(observer => {
