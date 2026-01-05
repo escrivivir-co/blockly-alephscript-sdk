@@ -1,0 +1,39 @@
+{
+  "name": "Hello Runtime AlephScript",
+  "description": "A runtime execution example for AlephScript bot",
+  "version": "1.0.0",
+  "execution": {
+    "mode": "real-time",
+    "monitoring": true,
+    "logging": {
+      "level": "info",
+      "file": "./logs/execution/hello-runtime.log"
+    }
+  },
+  "code": "// Generated from Blockly AlephScript\nconst bot = new AlephBot('HelloRuntimeBot');\nbot.connect();\n\nconst channel = bot.channel('general');\nchannel.send('Hello from Runtime Environment!');\n\n// Monitor execution\nbot.on('connected', () => {\n  console.log('Bot connected successfully');\n});\n\nbot.on('message', (msg) => {\n  console.log('Received:', msg);\n});\n",
+  "blocks": [
+    {
+      "type": "bot_connect",
+      "id": "runtime_bot1",
+      "fields": {
+        "BOT_NAME": "HelloRuntimeBot"
+      }
+    },
+    {
+      "type": "channel_connect",
+      "id": "runtime_channel1",
+      "fields": {
+        "CHANNEL_NAME": "general"
+      },
+      "parent": "runtime_bot1"
+    },
+    {
+      "type": "message_send",
+      "id": "runtime_message1",
+      "fields": {
+        "MESSAGE": "Hello from Runtime Environment!"
+      },
+      "parent": "runtime_channel1"
+    }
+  ]
+}
