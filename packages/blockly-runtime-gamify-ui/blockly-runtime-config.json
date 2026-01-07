@@ -1,0 +1,16 @@
+{
+  "integration": "angular-module",
+  "lazyLoad": true,
+  "route": "/runtime",
+  "staticAssets": "./public_templates/blockly-runtime-gamify-ui",
+  "apiEndpoint": "/api/runtime",
+  "socketio": {
+    "enabled": true,
+    "namespace": "/runtime"
+  },
+  "execution": {
+    "sandboxed": true,
+    "timeout": 30000,
+    "maxMemory": "128mb"
+  }
+}
