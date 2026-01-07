@@ -1,0 +1,29 @@
+{
+  "name": "Hello AlephScript",
+  "description": "A simple bot that sends a greeting message",
+  "blocks": [
+    {
+      "type": "bot_connect",
+      "id": "bot1",
+      "fields": {
+        "BOT_NAME": "HelloBot"
+      }
+    },
+    {
+      "type": "channel_connect",
+      "id": "channel1",
+      "fields": {
+        "CHANNEL_NAME": "general"
+      },
+      "parent": "bot1"
+    },
+    {
+      "type": "message_send",
+      "id": "message1",
+      "fields": {
+        "MESSAGE": "Hello from AlephScript!"
+      },
+      "parent": "channel1"
+    }
+  ]
+}

@@ -37,6 +37,8 @@
     "@angular/router": "^19.2.13",
     "@blockly/dev-tools": "^9.0.2",
     "blockly": "^12.3.0",
+    "@alephscript/angular": "file:../../../../MCPGallery/mcp-channels-sdk/ws-server/packages/aleph-script-angular",
+    "@alephscript/core-browser": "file:../../../../MCPGallery/mcp-channels-sdk/ws-server/packages/aleph-script-core-browser",
     "blockly-alephscript-blocks": "file:../blockly-alephscript-blocks",
     "rxjs": "^7.8.1",
     "socket.io-client": "^4.7.5",
