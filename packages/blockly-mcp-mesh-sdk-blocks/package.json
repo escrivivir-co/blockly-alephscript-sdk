@@ -1,0 +1,58 @@
+{
+  "name": "blockly-mcp-mesh-sdk-blocks",
+  "version": "0.1.0",
+  "description": "Blockly blocks library for MCP Mesh SDK - Server orchestration and scene configuration",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "rm -rf dist tsconfig.tsbuildinfo && tsc --build",
+    "build:full": "npm run clean && npm run build && npm run copy:blocks",
+    "copy:blocks": "node scripts/postbuild.cjs",
+    "dev": "npm run dev:ts & npm run watch:blocks",
+    "dev:ts": "tsc --watch",
+    "watch:blocks": "echo 'Blocks watch not implemented - rebuild after changes'",
+    "test": "jest",
+    "lint": "eslint src --ext .ts",
+    "clean": "node -e \"const fs=require('fs'); if(fs.existsSync('dist')) fs.rmSync('dist', {recursive:true}); console.log('🧹 Cleaned dist/')\"",
+    "prepublishOnly": "npm run build:full"
+  },
+  "keywords": [
+    "blockly",
+    "mcp",
+    "mesh-sdk",
+    "visual-programming",
+    "blocks",
+    "server-orchestration",
+    "launcher",
+    "scene-configuration"
+  ],
+  "blockly": {
+    "blocks": {
+      "mcp-launcher-block": "dist/blocks/launcher-block.js",
+      "mcp-server-block": "dist/blocks/server-block.js",
+      "mcp-health-block": "dist/blocks/health-block.js",
+      "mcp-scene-block": "dist/blocks/scene-block.js",
+      "mcp-port-block": "dist/blocks/port-block.js",
+      "mcp-config-block": "dist/blocks/config-block.js"
+    }
+  },
+  "dependencies": {
+    "blockly": "^12.3.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@blockly/dev-tools": "^9.0.2",
+    "typescript": "^5.0.0",
+    "jest": "^29.0.0",
+    "@types/jest": "^29.0.0",
+    "ts-jest": "^29.0.0",
+    "eslint": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0"
+  },
+  "peerDependencies": {
+    "blockly": ">=10.0.0"
+  },
+  "license": "MIT"
+}

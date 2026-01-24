@@ -12,6 +12,13 @@ import { takeUntil } from 'rxjs/operators';
 import * as Blockly from 'blockly';
 import { javascriptGenerator } from 'blockly/javascript';
 
+// Import MCP Mesh SDK blocks and generators
+import { 
+  registerAllBlocks as registerMCPMeshBlocks,
+  registerMCPMeshGenerators,
+  MCP_SERVER_CATALOG
+} from 'blockly-mcp-mesh-sdk-blocks';
+
 // Don't import AlephScript blocks directly to avoid auto-registration issues
 import { BlocklyProjectService } from '../../services/blockly-project.service';
 import { NavigationService } from '../../services/navigation.service';
@@ -376,6 +383,91 @@ export class BlocklyEditorComponent implements OnInit, OnDestroy, AfterViewInit 
         contents: [
           { kind: 'block', type: 'alephscript_format' }
         ]
+      },
+      {
+        kind: 'sep'
+      },
+      // MCP Mesh SDK Categories
+      {
+        kind: 'category',
+        name: '🚀 MCP Launcher',
+        colour: '#4CAF50',
+        contents: [
+          { kind: 'block', type: 'mcp_launch_server' },
+          { kind: 'block', type: 'mcp_stop_server' },
+          { kind: 'block', type: 'mcp_restart_server' },
+          { kind: 'block', type: 'mcp_launch_all_servers' },
+          { kind: 'block', type: 'mcp_launch_server_with_config' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '📦 MCP Servers',
+        colour: '#2196F3',
+        contents: [
+          { kind: 'block', type: 'mcp_server' },
+          { kind: 'block', type: 'mcp_server_devops' },
+          { kind: 'block', type: 'mcp_server_prolog' },
+          { kind: 'block', type: 'mcp_server_aaia' },
+          { kind: 'block', type: 'mcp_server_typed_prompt' },
+          { kind: 'block', type: 'mcp_server_id' },
+          { kind: 'block', type: 'mcp_server_list' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '💚 MCP Health',
+        colour: '#8BC34A',
+        contents: [
+          { kind: 'block', type: 'mcp_health_check' },
+          { kind: 'block', type: 'mcp_health_check_all' },
+          { kind: 'block', type: 'mcp_get_status' },
+          { kind: 'block', type: 'mcp_status_property' },
+          { kind: 'block', type: 'mcp_wait_ready' },
+          { kind: 'block', type: 'mcp_is_running' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '🎬 MCP Scenes',
+        colour: '#E91E63',
+        contents: [
+          { kind: 'block', type: 'mcp_scene' },
+          { kind: 'block', type: 'mcp_scene_step' },
+          { kind: 'block', type: 'mcp_parallel' },
+          { kind: 'block', type: 'mcp_sequential' },
+          { kind: 'block', type: 'mcp_scene_condition' },
+          { kind: 'block', type: 'mcp_delay' },
+          { kind: 'block', type: 'mcp_log' },
+          { kind: 'block', type: 'mcp_retry' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '🔌 MCP Ports',
+        colour: '#FF5722',
+        contents: [
+          { kind: 'block', type: 'mcp_check_port' },
+          { kind: 'block', type: 'mcp_check_port_details' },
+          { kind: 'block', type: 'mcp_port_number' },
+          { kind: 'block', type: 'mcp_server_default_port' },
+          { kind: 'block', type: 'mcp_find_available_port' },
+          { kind: 'block', type: 'mcp_port_range' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '⚙️ MCP Config',
+        colour: '#607D8B',
+        contents: [
+          { kind: 'block', type: 'mcp_server_config' },
+          { kind: 'block', type: 'mcp_generate_vscode_config' },
+          { kind: 'block', type: 'mcp_env_var' },
+          { kind: 'block', type: 'mcp_env_map' },
+          { kind: 'block', type: 'mcp_launcher_url' },
+          { kind: 'block', type: 'mcp_health_check_interval' },
+          { kind: 'block', type: 'mcp_command_args' }
+        ]
       }
     ]
   };  constructor(
@@ -412,6 +504,15 @@ export class BlocklyEditorComponent implements OnInit, OnDestroy, AfterViewInit 
   }
 
   private registerAlephScriptBlocks(): void {
+    // Ensure Blockly is available globally for external packages
+    (globalThis as any).Blockly = Blockly;
+
+    // Register MCP Mesh SDK blocks first
+    registerMCPMeshBlocks();
+    
+    // Register MCP Mesh SDK generators
+    registerMCPMeshGenerators(javascriptGenerator);
+    
     // Register basic AlephScript blocks
     (Blockly as any).Blocks['alephscript_bot'] = {
       init: function() {
