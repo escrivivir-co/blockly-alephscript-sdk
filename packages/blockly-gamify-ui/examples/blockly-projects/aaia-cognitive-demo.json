@@ -1,0 +1,127 @@
+{
+  "id": "aaia-cognitive-demo",
+  "name": "AAIA Cognitive Agent Demo",
+  "description": "Demo of AAIA autonomous agents running cognitive cycles with FIAs and mundo perception",
+  "version": "1.0.0",
+  "status": "inactive",
+  "blockCount": 15,
+  "connectionCount": 10,
+  "createdAt": "2026-01-24T05:30:00Z",
+  "updatedAt": "2026-01-24T05:30:00Z",
+  "tags": ["aaia", "cognitive", "autonomous-agents", "demo"],
+  "workspaceXml": "<xml xmlns=\"https://developers.google.com/blockly/xml\"><block type=\"aaia_agent_scenario\" x=\"50\" y=\"30\"><field name=\"SCENARIO_NAME\">Logic Demo</field><statement name=\"SETUP\"><block type=\"aaia_create_session\"><field name=\"APP_ID\">demo-logica</field><field name=\"SESSION_NAME\">demo_session</field><next><block type=\"aaia_delay\"><field name=\"DURATION\">500</field><next><block type=\"aaia_play_all_fias\"></block></next></block></next></block></statement><statement name=\"RUN\"><block type=\"aaia_cognitive_cycle\"><field name=\"ITERATIONS\">5</field><field name=\"DELAY\">200</field><statement name=\"PER_CYCLE\"><block type=\"aaia_query_mundo\"><next><block type=\"aaia_log_agent_state\"><field name=\"LEVEL\">info</field></block></next></block></statement></block></statement><statement name=\"TEARDOWN\"><block type=\"aaia_stop_all_fias\"><next><block type=\"aaia_destroy_session\"></block></next></block></statement></block><block type=\"aaia_on_fia_step\" x=\"500\" y=\"30\"><statement name=\"HANDLER\"><block type=\"aaia_log_agent_state\"><field name=\"LEVEL\">debug</field></block></statement></block><block type=\"aaia_on_mundo_state\" x=\"500\" y=\"150\"><statement name=\"HANDLER\"><block type=\"aaia_event_data\"></block></statement></block></xml>",
+  "workspace": {
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": [
+        {
+          "type": "aaia_agent_scenario",
+          "id": "scenario_1",
+          "x": 50,
+          "y": 30,
+          "fields": {
+            "SCENARIO_NAME": "Logic Demo"
+          },
+          "inputs": {
+            "SETUP": {
+              "block": {
+                "type": "aaia_create_session",
+                "id": "create_session_1",
+                "fields": {
+                  "APP_ID": "demo-logica",
+                  "SESSION_NAME": "demo_session"
+                },
+                "next": {
+                  "block": {
+                    "type": "aaia_delay",
+                    "id": "delay_1",
+                    "fields": {
+                      "DURATION": 500
+                    },
+                    "next": {
+                      "block": {
+                        "type": "aaia_play_all_fias",
+                        "id": "play_all_1"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "RUN": {
+              "block": {
+                "type": "aaia_cognitive_cycle",
+                "id": "cognitive_cycle_1",
+                "fields": {
+                  "ITERATIONS": 5,
+                  "DELAY": 200
+                },
+                "inputs": {
+                  "PER_CYCLE": {
+                    "block": {
+                      "type": "aaia_query_mundo",
+                      "id": "query_mundo_1",
+                      "next": {
+                        "block": {
+                          "type": "aaia_log_agent_state",
+                          "id": "log_state_1",
+                          "fields": {
+                            "LEVEL": "info"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "TEARDOWN": {
+              "block": {
+                "type": "aaia_stop_all_fias",
+                "id": "stop_all_1",
+                "next": {
+                  "block": {
+                    "type": "aaia_destroy_session",
+                    "id": "destroy_session_1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "aaia_on_fia_step",
+          "id": "on_fia_step_1",
+          "x": 500,
+          "y": 30,
+          "inputs": {
+            "HANDLER": {
+              "block": {
+                "type": "aaia_log_agent_state",
+                "id": "log_state_2",
+                "fields": {
+                  "LEVEL": "debug"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "aaia_on_mundo_state",
+          "id": "on_mundo_state_1",
+          "x": 500,
+          "y": 150,
+          "inputs": {
+            "HANDLER": {
+              "block": {
+                "type": "aaia_event_data",
+                "id": "event_data_1"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "generatedCode": "// AAIA Scenario: Logic Demo\nasync function runScenario_Logic_Demo() {\n  console.log('Starting scenario: Logic Demo');\n\n  // Setup\n  const session = await aaiaClient.createSession('demo-logica', 'demo_session');\n  await new Promise(r => setTimeout(r, 500));\n  const fias = await aaiaClient.listFias(session.sessionId);\n  for (const fia of fias) {\n    await aaiaClient.setFiaState(session.sessionId, fia.index, 'PLAY');\n  }\n\n  // Run\n  try {\n    // Run cognitive cycles\n    for (let __cycle = 0; __cycle < 5; __cycle++) {\n      const __fias = await aaiaClient.listFias(session.sessionId);\n      for (let __i = 0; __i < __fias.length; __i++) {\n        await aaiaClient.stepFia(session.sessionId, __i);\n      }\n      const mundo = await aaiaClient.queryMundo(session.sessionId);\n      console.log('Mundo state:', mundo);\n      console.log('Cycle', __cycle + 1, 'completed');\n      await new Promise(r => setTimeout(r, 200));\n    }\n  } finally {\n    // Teardown\n    const fias = await aaiaClient.listFias(session.sessionId);\n    for (const fia of fias) {\n      await aaiaClient.setFiaState(session.sessionId, fia.index, 'STOP');\n    }\n    await aaiaClient.destroySession(session.sessionId);\n  }\n}\nawait runScenario_Logic_Demo();\n\n// Event handler: On FIA Step\naaiaClient.onFiaStep((event) => {\n  console.log('[DEBUG] FIA step:', event);\n});\n\n// Event handler: On Mundo State\naaiaClient.onMundoState((event) => {\n  console.log('Mundo state changed:', event);\n});\n"
+}

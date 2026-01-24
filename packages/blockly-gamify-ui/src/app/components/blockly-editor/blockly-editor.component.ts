@@ -19,6 +19,20 @@ import {
   MCP_SERVER_CATALOG
 } from 'blockly-mcp-mesh-sdk-blocks';
 
+// Import AAIA Agents blocks and generators
+import {
+  registerAllBlocks as registerAAIABlocks,
+  registerAAIAGenerators,
+  AAIA_TOOLBOX,
+  APP_CATALOG as AAIA_APP_CATALOG
+} from 'blockly-aaia-agents-blocks';
+
+// Import Prolog Editor blocks and generators
+import {
+  registerPrologBlocks,
+  prologToolboxConfig
+} from 'blockly-prolog-editor-blocks';
+
 // Don't import AlephScript blocks directly to avoid auto-registration issues
 import { BlocklyProjectService } from '../../services/blockly-project.service';
 import { NavigationService } from '../../services/navigation.service';
@@ -468,6 +482,168 @@ export class BlocklyEditorComponent implements OnInit, OnDestroy, AfterViewInit 
           { kind: 'block', type: 'mcp_health_check_interval' },
           { kind: 'block', type: 'mcp_command_args' }
         ]
+      },
+      {
+        kind: 'sep'
+      },
+      // AAIA Autonomous Agent Categories
+      {
+        kind: 'category',
+        name: '🚀 AAIA Sessions',
+        colour: '#4CAF50',
+        contents: [
+          { kind: 'block', type: 'aaia_create_session' },
+          { kind: 'block', type: 'aaia_destroy_session' },
+          { kind: 'block', type: 'aaia_list_sessions' },
+          { kind: 'block', type: 'aaia_get_session' },
+          { kind: 'block', type: 'aaia_session_id' },
+          { kind: 'block', type: 'aaia_session_property' },
+          { kind: 'block', type: 'aaia_with_session' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '🤖 AAIA FIAs',
+        colour: '#2196F3',
+        contents: [
+          { kind: 'block', type: 'aaia_list_fias' },
+          { kind: 'block', type: 'aaia_get_fia' },
+          { kind: 'block', type: 'aaia_step_fia' },
+          { kind: 'block', type: 'aaia_set_fia_state' },
+          { kind: 'block', type: 'aaia_fia_index' },
+          { kind: 'block', type: 'aaia_fia_property' },
+          { kind: 'block', type: 'aaia_for_each_fia' },
+          { kind: 'block', type: 'aaia_play_all_fias' },
+          { kind: 'block', type: 'aaia_pause_all_fias' },
+          { kind: 'block', type: 'aaia_stop_all_fias' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '🌍 AAIA Mundo',
+        colour: '#9C27B0',
+        contents: [
+          { kind: 'block', type: 'aaia_query_mundo' },
+          { kind: 'block', type: 'aaia_send_percepto' },
+          { kind: 'block', type: 'aaia_percepto_type' },
+          { kind: 'block', type: 'aaia_create_payload' },
+          { kind: 'block', type: 'aaia_mundo_property' },
+          { kind: 'block', type: 'aaia_get_entity' },
+          { kind: 'block', type: 'aaia_list_entities' },
+          { kind: 'block', type: 'aaia_check_context' },
+          { kind: 'block', type: 'aaia_get_context_value' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '📡 AAIA Events',
+        colour: '#FF9800',
+        contents: [
+          { kind: 'block', type: 'aaia_on_fia_step' },
+          { kind: 'block', type: 'aaia_on_percepto' },
+          { kind: 'block', type: 'aaia_on_eferencia' },
+          { kind: 'block', type: 'aaia_on_mundo_state' },
+          { kind: 'block', type: 'aaia_on_session_created' },
+          { kind: 'block', type: 'aaia_on_session_destroyed' },
+          { kind: 'block', type: 'aaia_event_data' },
+          { kind: 'block', type: 'aaia_join_room' },
+          { kind: 'block', type: 'aaia_leave_room' },
+          { kind: 'block', type: 'aaia_remove_listener' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '🎬 AAIA Orchestration',
+        colour: '#E91E63',
+        contents: [
+          { kind: 'block', type: 'aaia_agent_scenario' },
+          { kind: 'block', type: 'aaia_cognitive_cycle' },
+          { kind: 'block', type: 'aaia_parallel_agents' },
+          { kind: 'block', type: 'aaia_until_condition' },
+          { kind: 'block', type: 'aaia_checkpoint' },
+          { kind: 'block', type: 'aaia_restore_checkpoint' },
+          { kind: 'block', type: 'aaia_wait_for_event' },
+          { kind: 'block', type: 'aaia_delay' },
+          { kind: 'block', type: 'aaia_log_agent_state' },
+          { kind: 'block', type: 'aaia_assert_agent_state' }
+        ]
+      },
+      {
+        kind: 'sep'
+      },
+      // Prolog Editor Categories
+      {
+        kind: 'category',
+        name: '🔮 Prolog Sessions',
+        colour: '#00BCD4',
+        contents: [
+          { kind: 'block', type: 'prolog_create_session' },
+          { kind: 'block', type: 'prolog_create_session_simple' },
+          { kind: 'block', type: 'prolog_list_sessions' },
+          { kind: 'block', type: 'prolog_destroy_session' },
+          { kind: 'block', type: 'prolog_get_session_resource' },
+          { kind: 'block', type: 'prolog_session_lifecycle' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '🔍 Prolog Queries',
+        colour: '#3F51B5',
+        contents: [
+          { kind: 'block', type: 'prolog_query' },
+          { kind: 'block', type: 'prolog_query_with_limit' },
+          { kind: 'block', type: 'prolog_assert_fact' },
+          { kind: 'block', type: 'prolog_retract_fact' },
+          { kind: 'block', type: 'prolog_query_all' },
+          { kind: 'block', type: 'prolog_query_once' },
+          { kind: 'block', type: 'prolog_decidir_accion' },
+          { kind: 'block', type: 'prolog_bindings_extractor' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '📚 Prolog Knowledge Base',
+        colour: '#8BC34A',
+        contents: [
+          { kind: 'block', type: 'prolog_consult_file' },
+          { kind: 'block', type: 'prolog_consult_brain' },
+          { kind: 'block', type: 'prolog_load_rules_from_db' },
+          { kind: 'block', type: 'prolog_save_rule_to_db' },
+          { kind: 'block', type: 'prolog_get_rules_resource' },
+          { kind: 'block', type: 'prolog_load_knowledge_base' },
+          { kind: 'block', type: 'prolog_export_rules' },
+          { kind: 'block', type: 'prolog_clear_knowledge_base' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '📋 Prolog Templates',
+        colour: '#FF9800',
+        contents: [
+          { kind: 'block', type: 'prolog_get_templates' },
+          { kind: 'block', type: 'prolog_get_template_content' },
+          { kind: 'block', type: 'prolog_list_sdk_templates' },
+          { kind: 'block', type: 'prolog_get_sdk_template_content' },
+          { kind: 'block', type: 'prolog_get_templates_resource' },
+          { kind: 'block', type: 'prolog_get_sdk_resource' },
+          { kind: 'block', type: 'prolog_template_dropdown' },
+          { kind: 'block', type: 'prolog_use_template' }
+        ]
+      },
+      {
+        kind: 'category',
+        name: '📡 Prolog Telemetry/IoT',
+        colour: '#E91E63',
+        contents: [
+          { kind: 'block', type: 'prolog_get_telemetry_status' },
+          { kind: 'block', type: 'prolog_get_telemetry_resource' },
+          { kind: 'block', type: 'prolog_sensor_type_dropdown' },
+          { kind: 'block', type: 'prolog_sbr_reasoning' },
+          { kind: 'block', type: 'prolog_telemetry_to_facts' },
+          { kind: 'block', type: 'prolog_telemetry_check_prompt' },
+          { kind: 'block', type: 'prolog_iot_event_handler' },
+          { kind: 'block', type: 'prolog_telemetry_threshold' }
+        ]
       }
     ]
   };  constructor(
@@ -512,6 +688,15 @@ export class BlocklyEditorComponent implements OnInit, OnDestroy, AfterViewInit 
     
     // Register MCP Mesh SDK generators
     registerMCPMeshGenerators(javascriptGenerator);
+    
+    // Register AAIA Agents blocks
+    registerAAIABlocks();
+    
+    // Register AAIA Agents generators
+    registerAAIAGenerators(javascriptGenerator);
+    
+    // Register Prolog Editor blocks and generators
+    registerPrologBlocks();
     
     // Register basic AlephScript blocks
     (Blockly as any).Blocks['alephscript_bot'] = {

@@ -1,0 +1,51 @@
+{
+  "name": "blockly-aaia-agents-blocks",
+  "version": "0.1.0",
+  "description": "Blockly blocks for AAIA (Autonomous AI Agents) - FIAs, Mundos, and cognitive cycles orchestration",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "clean": "rimraf dist",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "blockly",
+    "aaia",
+    "agents",
+    "fia",
+    "autonomous",
+    "cognitive",
+    "alephscript"
+  ],
+  "author": "Aleph Scriptorium",
+  "license": "AIPL-1.0",
+  "peerDependencies": {
+    "blockly": ">=10.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "socket.io-client": "^4.7.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.11",
+    "@types/node": "^20.10.0",
+    "blockly": "^12.0.0",
+    "jest": "^29.7.0",
+    "rimraf": "^5.0.5",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.3.0"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/escrivivir-co/aleph-scriptorium.git",
+    "directory": "BlocklyEditor/packages/blockly-aaia-agents-blocks"
+  }
+}
